@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio editor | Daniel Ronnachatchai</title>
+<link id="skin" rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <div class="identity"><b>DR</b><h1>Portfolio editor</h1></div>
+ <div class="toolbar"><span id="save" role="status">Loading portfolio…</span><button id="offline" type="button">Save editor copy</button><button class="primary" id="export" type="button">Export website</button></div>
+</header>
+<main>
+ <section id="bar" aria-label="Edit portfolio">
+  <div class="choose">
+   <label for="section">Editing</label>
+   <select id="section"></select>
+   <p id="hint">Drafts stay in this browser. Save an editor copy for offline use. To update the live site, export the ZIP and attach it in your ChatGPT conversation.</p>
+  </div>
+  <div id="fields"></div>
+  <div class="end"><button id="create">Add project</button><button id="reset">Reset draft</button></div>
+ </section>
+ <section class="view" aria-label="Website preview">
+  <div class="view-head"><button id="panel-toggle">Hide controls</button><label class="preview-choice">Preview <select id="device"><option value="1280">Desktop</option><option value="820">Tablet</option><option value="390">Phone</option></select></label><a id="visit" href="../" target="_blank" rel="noopener">Open live site</a></div>
+  <div id="stage"><div id="holder"><iframe title="Preview your portfolio" id="screen"></iframe></div></div>
+ </section>
+</main>
+<dialog id="confirm"><h2></h2><p></p><div class="toolbox"><button id="cancel">Cancel</button><button id="accept" class="primary">Confirm</button></div></dialog>
+<script id="data" src="../content.js"></script>
+<script id="studio" src="editor.js"></script>
+</body></html>
