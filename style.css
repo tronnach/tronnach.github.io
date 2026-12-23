@@ -1,6 +1,6 @@
-@font-face{font-family:'DM Sans';src:url(fonts/DMSans_400Regular.woff) format('woff');font-display:swap;font-weight:400}
-@font-face{font-family:'DM Sans';src:url(fonts/DMSans_700Bold.woff) format('woff');font-display:swap;font-weight:700}
-@font-face{font-family:Montserrat;src:url(fonts/Montserrat_700Bold.woff) format('woff');font-display:swap;font-weight:700}
+@font-face{font-family:'DM Sans';src:url(DMSans_400Regular.woff) format('woff');font-display:swap;font-weight:400}
+@font-face{font-family:'DM Sans';src:url(DMSans_700Bold.woff) format('woff');font-display:swap;font-weight:700}
+@font-face{font-family:Montserrat;src:url(Montserrat_700Bold.woff) format('woff');font-display:swap;font-weight:700}
 :root{--page:#fafaf9;--paper:white;--ink:#1d1e20;--soft:#595b5d;--dark:#18191b;--rule:color-mix(in srgb,var(--ink) 15%,transparent);--title-face:Montserrat,Arial,sans-serif;--body-face:'DM Sans',Arial,sans-serif;--spacing:1;--shade:.6;--monochrome:1;--pad:clamp(1.25rem,6.8vw,8.5rem);--gap:clamp(1.25rem,2.15vw,2.65rem);--wide:81rem;--header:5.7rem;--radius:.55rem;--v:calc(var(--spacing)*clamp(3.75rem,6.25vw,6.5rem))}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrated Robotics Control | Daniel Ronnachatchai</title>
+<meta name="description" content="We built a three-wheel robot that could turn around on its own, navigate an obstacle course by an RF controller, and retrieve an object back to the starting line.">
+<meta name="theme-color" content="#18191b">
+<link rel="preload" href="./Montserrat_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./style.css?v=flat1">
+</head>
+<body data-page="integrated-robotics" data-root="./">
+<div id="app"><a class="skip" href="#main">Skip to content</a><header class="header ">
+ <div class="container nav-inner">
+ <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-links"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+ <nav id="main-links" aria-label="Main navigation"><a href="./index.html" data-page="home" class="nav-link" >Home</a><div class="project-nav"><div class="project-choice"><a href="./projects.html" data-page="projects" class="nav-link" aria-current="true">Projects</a><button type="button" class="project-trigger" aria-label="Toggle project list" aria-expanded="false" aria-controls="project-links"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="project-dropdown" id="project-links" hidden><a href="./projects.html" data-page="projects" class="dropdown-all" >All Projects</a><a href="./heat-conduction.html" data-page="heat-conduction" class="dropdown-link" >2D Heat Conduction</a><a href="./truss-analysis.html" data-page="truss-analysis" class="dropdown-link" >2D Truss Analysis</a><a href="./radar-tracking.html" data-page="radar-tracking" class="dropdown-link" >Arduino Radar &amp; Object Tracking</a><a href="./thermal-interfaces.html" data-page="thermal-interfaces" class="dropdown-link" >BAE Systems Thermal Testing Apparatus</a><a href="./fiber-alignment.html" data-page="fiber-alignment" class="dropdown-link" >Fiber Alignment in SLA 3D Printing</a><span class="pending-project">Gear Design <small>(In progress)</small></span><a href="./cart-control.html" data-page="cart-control" class="dropdown-link" >Heavy-Load Cart Control</a><a href="./integrated-robotics.html" data-page="integrated-robotics" class="dropdown-link" aria-current="page">Integrated Robotics Control</a><a href="./foam-recycling.html" data-page="foam-recycling" class="dropdown-link" >Mechanical Recycling of PU Foam</a><a href="./vehicle-impact.html" data-page="vehicle-impact" class="dropdown-link" >Vehicle Crash Analysis</a></div></div><a href="./resume.html" data-page="resume" class="nav-link" >Resume</a><a href="./about.html" data-page="about" class="nav-link" >About Me</a><button class="nav-contact" data-contact><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</button></nav></div></header><main id="main"><div class="container detail"><a href="./projects.html" data-page="projects" class="text-link" ><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All projects</a>
+  <section class="detail-intro "><div class="detail-info"><p class="category">Mechatronics · 04/2026-05/2026</p><h1>Integrated Robotics Control</h1><p class="intro">We built a three-wheel robot that could turn around on its own, navigate an obstacle course by an RF controller, and retrieve an object back to the starting line.</p><div class="meta"><p>Arduino, Ultrasonic sensor, Servo Motors, RF Modules, TT Motors</p></div></div>
+  <figure class="main-picture crop-robot"><button type="button" class="zoom" data-zoom="0" aria-label="Enlarge image — Our robot and handheld radio controller on the workbench."><img src="./robot-lab.jpg" alt="Our robot and handheld radio controller on the workbench." loading="eager"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></figure></section>
+  <div class="story"><section class="story-block">
+ <div class="with-demo"><div class="story-text"><h2>Turning at a wall</h2><p>We used an ultrasonic sensor to detect a wall within 18 cm. The code briefly reverses one wheel to pivot the robot, then uses the outbound travel time to estimate the return trip. We missed filming the successful run, so this clip shows one of our trials.</p></div><div class="demo"><iframe width="640" height="360" loading="lazy" title="Turning at a wall demonstration" src="https://www.youtube.com/embed/Cd0m2MsYe10" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Cd0m2MsYe10" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></div>
+ 
+ 
+ 
+ <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>wall-turn.ino</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>wall-turn.ino</span><button class="copy" data-code="0"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="0">Download</button></div><pre tabindex="0"><code><span class="token-keyword">#include</span> &lt;<span class="token-keyword">NewPing</span>.h&gt;
+<span class="token-keyword">#define</span> trig <span class="token-number">5</span>
+<span class="token-keyword">#define</span> echo <span class="token-number">6</span>
+<span class="token-keyword">#define</span> MAX_DISTANCE <span class="token-number">400</span>
+<span class="token-keyword">NewPing</span> sonar(trig, echo, MAX_DISTANCE);
+
+<span class="token-keyword">#include</span> &lt;Wire.h&gt;
+<span class="token-keyword">#include</span> &lt;Adafruit_MotorShield.h&gt;
+<span class="token-keyword">#include</span> <span class="token-string">&quot;utility/Adafruit_MS_PWMServoDriver.h&quot;</span>
+
+Adafruit_MotorShield AFMS = Adafruit_MotorShield();
+
+Adafruit_DCMotor *lMotor = AFMS.getMotor(<span class="token-number">1</span>);
+Adafruit_DCMotor *rMotor = AFMS.getMotor(<span class="token-number">4</span>);
+<span class="token-keyword">int</span> speed = <span class="token-number">150</span>;
+
+<span class="token-keyword">void</span> setup()
+{
+  Serial.begin(<span class="token-number">9600</span>);
+  AFMS.begin();
+  <span class="token-comment">// Set the speed to start, from 0 (off) to 255 (max speed)</span>
+  lMotor-&gt;setSpeed(speed);
+  rMotor-&gt;setSpeed(speed-<span class="token-number">34</span>);
+  lMotor-&gt;run(FORWARD);
+  rMotor-&gt;run(FORWARD);
+}
+
+<span class="token-keyword">void</span> loop()
+{
+  <span class="token-keyword">unsigned</span> <span class="token-keyword">long</span> timer = millis(); <span class="token-comment">//time of travel to wall</span>
+  <span class="token-keyword">int</span> sonarval = sonar.ping_cm();
+  Serial.println(sonarval);
+
+  <span class="token-keyword">if</span> (sonarval &lt;= <span class="token-number">18</span> &amp;&amp; sonarval &gt; <span class="token-number">0</span>){  <span class="token-comment">//condition to begin the U-Turn</span>
+    <span class="token-comment">//change direction of l-wheel to make u-turn</span>
+    lMotor-&gt;run(RELEASE);
+    rMotor-&gt;run(RELEASE);
+    delay(<span class="token-number">500</span>);
+
+    lMotor-&gt;run(BACKWARD);
+    rMotor-&gt;run(FORWARD);
+    delay(<span class="token-number">425</span>); <span class="token-comment">//time required to complete the turn (can change)</span>
+
+    lMotor-&gt;run(FORWARD);
+    rMotor-&gt;run(FORWARD);
+    delay(timer+<span class="token-number">350</span>);
+
+    lMotor-&gt;run(RELEASE);
+    rMotor-&gt;run(RELEASE);
+  }
+}
+</code></pre></div></details></section><section class="story-block">
+ <div class="with-demo"><div class="story-text"><h2>Obstacle Course</h2><p>This part required us to remotely control the robot through an obstacle course. This required using the RF controller to send data from the transmitter RF (which is the joycon) to the receiver RF (the robot). After sending the data, it&#39;s a matter of coding the correct speed and the direction of the TT Motors.</p></div><div class="demo"><iframe width="640" height="360" loading="lazy" title="Obstacle Course demonstration" src="https://www.youtube.com/embed/eQJRk0BP16w" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=eQJRk0BP16w" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></div>
+ 
+ 
+ 
+ <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>course-receiver.ino</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>course-receiver.ino</span><button class="copy" data-code="1"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="1">Download</button></div><pre tabindex="0"><code><span class="token-keyword">#include</span> &lt;Wire.h&gt;
+<span class="token-keyword">#include</span> &lt;Adafruit_MotorShield.h&gt;
+<span class="token-keyword">#include</span> <span class="token-string">&quot;utility/Adafruit_MS_PWMServoDriver.h&quot;</span>
+<span class="token-keyword">#define</span> x_axis A1
+<span class="token-keyword">#define</span> y_axis A0
+<span class="token-keyword">#include</span> &lt;SPI.h&gt;
+<span class="token-keyword">#include</span> &lt;nRF24L01.h&gt;
+<span class="token-keyword">#include</span> &lt;RF24.h&gt;
+<span class="token-keyword">#define</span> CE_PIN <span class="token-number">9</span>
+<span class="token-keyword">#define</span> CSN_PIN <span class="token-number">8</span>
+
+Adafruit_MotorShield AFMS = Adafruit_MotorShield();
+Adafruit_DCMotor *myMotor1 = AFMS.getMotor(<span class="token-number">4</span>);
+Adafruit_DCMotor *myMotor2 = AFMS.getMotor(<span class="token-number">1</span>);
+
+RF24 radio(CE_PIN, CSN_PIN);
+<span class="token-keyword">const</span> <span class="token-keyword">byte</span> address[<span class="token-number">6</span>] = <span class="token-string">&quot;DM330&quot;</span>;
+
+<span class="token-keyword">void</span> setup() {
+  AFMS.begin();<span class="token-comment">// intiitlzie shield</span>
+  <span class="token-keyword">while</span> (!Serial);
+    Serial.begin(<span class="token-number">9600</span>);
+  radio.begin();
+
+  <span class="token-comment">//set the address</span>
+  radio.openReadingPipe(<span class="token-number">0</span>, address);
+
+  <span class="token-comment">//Set module as receiver</span>
+  radio.startListening();
+
+}
+
+<span class="token-keyword">void</span> loop() {
+
+  <span class="token-keyword">if</span> (radio.available())
+  {
+    <span class="token-keyword">int</span> joystick[<span class="token-number">2</span>];
+    radio.read(&amp;joystick, sizeof(joystick));
+    <span class="token-keyword">int</span> x=joystick[<span class="token-number">0</span>];
+    <span class="token-keyword">int</span> y= joystick[<span class="token-number">1</span>];
+
+    Serial.print(x);
+    Serial.print(<span class="token-string">&quot;,&quot;</span>);
+    Serial.println(y);
+
+    <span class="token-keyword">if</span> ((x&lt;=<span class="token-number">1023</span>&amp;&amp; x&gt;<span class="token-number">1000</span>)&amp;&amp; (y&lt;<span class="token-number">700</span>&amp;&amp;y&gt;=<span class="token-number">520</span>)){<span class="token-comment">//straight</span>
+      myMotor1-&gt;run(FORWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(FORWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">150</span>);<span class="token-comment">// both wheels need to be same speed</span>
+      myMotor2-&gt;setSpeed(<span class="token-number">150</span>);<span class="token-comment">// both wheels need to be same speed</span>
+
+    }
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((y&lt;=<span class="token-number">1023</span>&amp;&amp;y&gt;<span class="token-number">1000</span>) &amp;&amp; (x&lt;<span class="token-number">600</span>&amp;&amp;x&gt;<span class="token-number">500</span>)){<span class="token-comment">//sharp right turn</span>
+      myMotor1-&gt;run(FORWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(FORWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">1</span>);<span class="token-comment">//right wheel needs to be very slow</span>
+      myMotor2-&gt;setSpeed(<span class="token-number">150</span>);<span class="token-comment">// left wheel needs to be faster</span>
+    }
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((y&gt;=<span class="token-number">0</span>&amp;&amp;y&lt;=<span class="token-number">100</span>) &amp;&amp; (x&lt;<span class="token-number">600</span>&amp;&amp;x&gt;<span class="token-number">500</span>)){<span class="token-comment">//sharp left turn</span>
+      myMotor1-&gt;run(FORWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(FORWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">150</span>);<span class="token-comment">//right wheel needs to be faster</span>
+      myMotor2-&gt;setSpeed(<span class="token-number">1</span>);}<span class="token-comment">//left wheel slower</span>
+
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((y&lt;=<span class="token-number">1023</span>&amp;&amp;y&gt;=<span class="token-number">1000</span>) &amp;&amp; (x&lt;=<span class="token-number">1023</span>&amp;&amp;x&gt;<span class="token-number">800</span>)){<span class="token-comment">//forward right</span>
+      myMotor1-&gt;run(FORWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(FORWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">75</span>);
+      myMotor2-&gt;setSpeed(<span class="token-number">150</span>);}
+
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((x&lt;=<span class="token-number">1023</span>&amp;&amp;x&gt;=<span class="token-number">1000</span>) &amp;&amp; (y&lt;<span class="token-number">400</span>&amp;&amp;y&gt;=<span class="token-number">0</span>)){<span class="token-comment">//forward left</span>
+      myMotor1-&gt;run(FORWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(FORWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">150</span>);
+      myMotor2-&gt;setSpeed(<span class="token-number">75</span>);}
+
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((x&gt;=<span class="token-number">0</span>&amp;&amp;x&lt;=<span class="token-number">100</span>) &amp;&amp; (y&lt;<span class="token-number">700</span>&amp;&amp;y&gt;<span class="token-number">500</span>)){<span class="token-comment">//backwards</span>
+      myMotor1-&gt;run(BACKWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(BACKWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">150</span>);
+      myMotor2-&gt;setSpeed(<span class="token-number">150</span>);}
+
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((y&lt;=<span class="token-number">1023</span>&amp;&amp;y&gt;=<span class="token-number">1000</span>) &amp;&amp; (x&lt;<span class="token-number">400</span>&amp;&amp;x&gt;=<span class="token-number">0</span>)){<span class="token-comment">//reverse right</span>
+      myMotor1-&gt;run(BACKWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(BACKWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">75</span>);
+      myMotor2-&gt;setSpeed(<span class="token-number">150</span>);}
+
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((y&gt;=<span class="token-number">0</span>&amp;&amp;y&lt;=<span class="token-number">100</span>) &amp;&amp; (x&lt;<span class="token-number">450</span>&amp;&amp;x&gt;=<span class="token-number">0</span>)){<span class="token-comment">//reverse left</span>
+      myMotor1-&gt;run(BACKWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(BACKWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">75</span>);
+      myMotor2-&gt;setSpeed(<span class="token-number">150</span>);}
+
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> ((y&lt;<span class="token-number">530</span>&amp;&amp;y&gt;<span class="token-number">520</span>) &amp;&amp; (x&lt;<span class="token-number">600</span>&amp;&amp;x&gt;<span class="token-number">500</span>)){<span class="token-comment">//stationary</span>
+      myMotor1-&gt;run(FORWARD);<span class="token-comment">//right wheel</span>
+      myMotor2-&gt;run(FORWARD);<span class="token-comment">//left wheel</span>
+      myMotor1-&gt;setSpeed(<span class="token-number">0</span>);<span class="token-comment">//right wheel needs to be very slow</span>
+      myMotor2-&gt;setSpeed(<span class="token-number">0</span>);}<span class="token-comment">// left wheel needs to be faster</span>
+
+  }
+
+}
+</code></pre></div></details></section><section class="story-block">
+ <div class="with-demo"><div class="story-text"><h2>Object Retrieval</h2><p>This part was very similar to the last part; simply navigate through the obstacle course again. However, for this part, we were required to pick up an object (of our choice and making) and bring it back to the origin. Our team used a servo motor to mount a popsicle stick, which could be raised and lowered using a button. Our object was a zip tie attached to a binder clipper, which could be picked up with the popsicle stick</p></div><div class="demo"><iframe width="640" height="360" loading="lazy" title="Object Retrieval demonstration" src="https://www.youtube.com/embed/X8nKb4q2Zhk" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=X8nKb4q2Zhk" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></div>
+ 
+ 
+ 
+ <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>retrieval-transmitter.ino</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>retrieval-transmitter.ino</span><button class="copy" data-code="2"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="2">Download</button></div><pre tabindex="0"><code><span class="token-keyword">#include</span> &lt;Wire.h&gt;
+<span class="token-keyword">#include</span> &lt;Adafruit_MotorShield.h&gt;
+<span class="token-keyword">#include</span> <span class="token-string">&quot;utility/Adafruit_MS_PWMServoDriver.h&quot;</span>
+<span class="token-keyword">#define</span> x_axis A1
+<span class="token-keyword">#define</span> y_axis A0
+<span class="token-keyword">#define</span> button <span class="token-number">2</span>
+<span class="token-keyword">#include</span> &lt;SPI.h&gt;
+<span class="token-keyword">#include</span> &lt;nRF24L01.h&gt;
+<span class="token-keyword">#include</span> &lt;RF24.h&gt;
+<span class="token-keyword">#define</span> CE_PIN <span class="token-number">9</span>
+<span class="token-keyword">#define</span> CSN_PIN <span class="token-number">8</span>
+<span class="token-keyword">int</span> control;
+
+RF24 radio(CE_PIN, CSN_PIN);
+<span class="token-keyword">const</span> <span class="token-keyword">byte</span> address[<span class="token-number">6</span>] = <span class="token-string">&quot;DM330&quot;</span>;
+
+<span class="token-keyword">void</span> setup() {
+  pinMode(button, <span class="token-keyword">INPUT</span>);
+  Serial.begin(<span class="token-number">9600</span>);
+  radio.begin();
+
+  <span class="token-comment">//set the address</span>
+  radio.openWritingPipe(address);
+  <span class="token-comment">//Set module as receiver</span>
+  radio.stopListening();
+
+}
+
+<span class="token-keyword">void</span> loop() {
+
+  <span class="token-keyword">int</span> x=analogRead(x_axis);
+  <span class="token-keyword">int</span> y=analogRead(y_axis);
+  <span class="token-keyword">int</span> b = digitalRead(button);
+  <span class="token-comment">//Serial.println(b);</span>
+
+  <span class="token-keyword">if</span> (x &gt; <span class="token-number">950</span>){
+    control = <span class="token-number">1</span>;
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span>(x &lt; <span class="token-number">150</span>){
+    control = <span class="token-number">2</span>;
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span>(y &gt; <span class="token-number">950</span>){
+    control = <span class="token-number">3</span>;
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span>(y &lt; <span class="token-number">150</span>){
+    control = <span class="token-number">4</span>;
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span>(b == <span class="token-keyword">HIGH</span>){
+    control = <span class="token-number">5</span>;
+    delay(<span class="token-number">250</span>);
+  }
+  <span class="token-keyword">else</span> control = <span class="token-number">0</span>;
+  radio.write(&amp;control, sizeof(control));
+  Serial.println(control);
+}
+</code></pre></div></details></section><section class="story-block robot-runs"><div class="story-text"><h2>Earlier Attempts</h2></div>
+   <div class="trial-pair"><article><h3>Attempt 1</h3><div class="demo"><iframe width="640" height="360" loading="lazy" title="Attempt 1 demonstration" src="https://www.youtube.com/embed/xTLzn0gvDcU" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=xTLzn0gvDcU" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></article><article><h3>Attempt 2</h3><div class="demo"><iframe width="640" height="360" loading="lazy" title="Attempt 2 demonstration" src="https://www.youtube.com/embed/Krchd067LKQ" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Krchd067LKQ" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></article></div></section><div class="robot-gallery"><section class="story-block">
+ <div class=""><div class="story-text"><h2>Gallery</h2></div></div>
+ <div class="figures  "><figure class=""><button type="button" class="zoom" data-zoom="1" aria-label="Enlarge image — The handheld joystick and radio transmitter."><img src="./joystick.jpg" alt="The handheld joystick and radio transmitter." loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>The handheld joystick and radio transmitter.</figcaption></figure><figure class=""><button type="button" class="zoom" data-zoom="2" aria-label="Enlarge image — The receiver, motor shield, and wiring on the chassis."><img src="./robot-overhead.jpg" alt="The receiver, motor shield, and wiring on the chassis." loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>The receiver, motor shield, and wiring on the chassis.</figcaption></figure><figure class=""><button type="button" class="zoom" data-zoom="3" aria-label="Enlarge image — A side view of the servo arm lifting the zip-tie loop."><img src="./robot-side.jpg" alt="A side view of the servo arm lifting the zip-tie loop." loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>A side view of the servo arm lifting the zip-tie loop.</figcaption></figure><figure class=""><button type="button" class="zoom" data-zoom="4" aria-label="Enlarge image — Front view of the robot with its RF controller and the binder clip retrieval target."><img src="./robot-controller.webp" alt="Front view of the robot with its RF controller and the binder clip retrieval target." loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Front view of the robot with its RF controller and the binder clip retrieval target.</figcaption></figure></div>
+ 
+ 
+ </section></div></div>
+  <section class="more-work"><div class="section-line"><h2>More projects</h2><a href="./projects.html" data-page="projects" class="text-link all-link" ><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>View all projects</a></div><div class="project-grid "><a href="./cart-control.html" data-page="cart-control" class="project-card" data-cat="Mechatronics/Controls" aria-label="Heavy-Load Cart Control"><div class="art  crop-drawing"><img loading="eager" src="./cart.png" alt="Dimensioned engineering drawing of the proposed cart."></div><div class="card-copy"><p class="category">Control Systems</p><h3>Heavy-Load Cart Control</h3></div></a><a href="./radar-tracking.html" data-page="radar-tracking" class="project-card" data-cat="Mechatronics/Controls" aria-label="Arduino Radar &amp; Object Tracking"><div class="art  crop-photo"><img loading="eager" src="./radar.jpg" alt="Breadboard, Arduino, and ultrasonic sensor on a servo mount."></div><div class="card-copy"><p class="category">Mechatronics</p><h3>Arduino Radar &amp; Object Tracking</h3></div></a><a href="./vehicle-impact.html" data-page="vehicle-impact" class="project-card" data-cat="Finite Element Analysis (FEA)" aria-label="Vehicle Crash Analysis"><div class="art  crop-stress"><img loading="eager" src="./displacement.png" alt="Displacement across the simulated vehicle shell."></div><div class="card-copy"><p class="category">Finite Element Analysis (FEA)</p><h3>Vehicle Crash Analysis</h3></div></a></div></section></div></main><footer><div class="container"><div class="footer-top"><div class="contact-links"><a class="text-link" href="mailto:tronnach@gmu.edu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>tronnach@gmu.edu</a><a class="text-link" href="https://www.linkedin.com/in/tronnach/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM5 9h3v10H5zm1.5-4.8a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 9h2.9v1.4a3.5 3.5 0 0 1 3-1.65c3.1 0 3.6 2 3.6 4.7V19h-3.1v-4.85c0-1.15-.02-2.65-1.6-2.65-1.65 0-1.75 1.26-1.75 2.55V19H10.1z" fill-rule="evenodd"/></svg>LinkedIn</a><a class="text-link" href="https://scholar.google.com/citations?user=h0VoHsgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M9 12h6m-6 4h6"/></svg>Google Scholar</a></div></div>
+ <div class="footer-base"><span>© 2026 Daniel Ronnachatchai</span><div><a href="./index.html" data-page="home" class="" >Home</a><a href="./projects.html" data-page="projects" class="" >Projects</a><a href="./resume.html" data-page="resume" class="" >Resume</a><a href="./about.html" data-page="about" class="" >About Me</a></div></div></div></footer><dialog class="contact-modal" aria-label="Contact Daniel Ronnachatchai"><button class="round close" aria-label="Close contact details"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button><h2>Get in touch</h2>
+ <div class="contact-mail"><a class="text-link" href="mailto:tronnach@gmu.edu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>tronnach@gmu.edu</a><button class="copy" data-email aria-label="Copy email address"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button></div><a class="text-link" href="https://www.linkedin.com/in/tronnach/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM5 9h3v10H5zm1.5-4.8a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 9h2.9v1.4a3.5 3.5 0 0 1 3-1.65c3.1 0 3.6 2 3.6 4.7V19h-3.1v-4.85c0-1.15-.02-2.65-1.6-2.65-1.65 0-1.75 1.26-1.75 2.55V19H10.1z" fill-rule="evenodd"/></svg>LinkedIn</a></dialog>
+ <dialog class="viewer" aria-label="Photo viewer"><div class="view-controls"><button class="round close" aria-label="Close viewer"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <button class="round back" aria-label="Previous image"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button class="round forward" aria-label="Next image"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></dialog></div>
+<script src="./content.js?v=flat1"></script>
+<script src="./site.js?v=flat1"></script>
+</body>
+</html>

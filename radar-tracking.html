@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino Radar &amp; Object Tracking | Daniel Ronnachatchai</title>
+<meta name="description" content="For my mechatronics midterm project, I built and coded an Arduino scanner that uses a servo-mounted ultrasonic sensor to warn of nearby obstacles, recognize its surroundings, and point toward a detected object.">
+<meta name="theme-color" content="#18191b">
+<link rel="preload" href="./Montserrat_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./style.css?v=flat1">
+</head>
+<body data-page="radar-tracking" data-root="./">
+<div id="app"><a class="skip" href="#main">Skip to content</a><header class="header ">
+ <div class="container nav-inner">
+ <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-links"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+ <nav id="main-links" aria-label="Main navigation"><a href="./index.html" data-page="home" class="nav-link" >Home</a><div class="project-nav"><div class="project-choice"><a href="./projects.html" data-page="projects" class="nav-link" aria-current="true">Projects</a><button type="button" class="project-trigger" aria-label="Toggle project list" aria-expanded="false" aria-controls="project-links"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="project-dropdown" id="project-links" hidden><a href="./projects.html" data-page="projects" class="dropdown-all" >All Projects</a><a href="./heat-conduction.html" data-page="heat-conduction" class="dropdown-link" >2D Heat Conduction</a><a href="./truss-analysis.html" data-page="truss-analysis" class="dropdown-link" >2D Truss Analysis</a><a href="./radar-tracking.html" data-page="radar-tracking" class="dropdown-link" aria-current="page">Arduino Radar &amp; Object Tracking</a><a href="./thermal-interfaces.html" data-page="thermal-interfaces" class="dropdown-link" >BAE Systems Thermal Testing Apparatus</a><a href="./fiber-alignment.html" data-page="fiber-alignment" class="dropdown-link" >Fiber Alignment in SLA 3D Printing</a><span class="pending-project">Gear Design <small>(In progress)</small></span><a href="./cart-control.html" data-page="cart-control" class="dropdown-link" >Heavy-Load Cart Control</a><a href="./integrated-robotics.html" data-page="integrated-robotics" class="dropdown-link" >Integrated Robotics Control</a><a href="./foam-recycling.html" data-page="foam-recycling" class="dropdown-link" >Mechanical Recycling of PU Foam</a><a href="./vehicle-impact.html" data-page="vehicle-impact" class="dropdown-link" >Vehicle Crash Analysis</a></div></div><a href="./resume.html" data-page="resume" class="nav-link" >Resume</a><a href="./about.html" data-page="about" class="nav-link" >About Me</a><button class="nav-contact" data-contact><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</button></nav></div></header><main id="main"><div class="container detail"><a href="./projects.html" data-page="projects" class="text-link" ><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All projects</a>
+  <section class="detail-intro "><div class="detail-info"><p class="category">Mechatronics · 01/2026-03/2026</p><h1>Arduino Radar &amp; Object Tracking</h1><p class="intro">For my mechatronics midterm project, I built and coded an Arduino scanner that uses a servo-mounted ultrasonic sensor to warn of nearby obstacles, recognize its surroundings, and point toward a detected object.</p><div class="meta"><p>Arduino, Ultrasonic Sensors, Servo Motor</p></div></div>
+  <figure class="main-picture crop-photo"><button type="button" class="zoom" data-zoom="0" aria-label="Enlarge image — Breadboard, Arduino, and ultrasonic sensor on a servo mount."><img src="./radar.jpg" alt="Breadboard, Arduino, and ultrasonic sensor on a servo mount." loading="eager"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></figure></section>
+  <div class="story"><section class="story-block">
+ <div class="with-demo"><div class="story-text"><h2>Proximity Warning</h2><p>I programmed an RGB LED and a buzzer to signal how close an obstacle was. At 17 inches or more, the LED glowed green. At 10 to 16 inches, it turned yellow and the buzzer pulsed slowly. Below 10 inches, the LED turned red and the buzzer pulsed faster.</p></div><div class="demo"><iframe width="640" height="360" loading="lazy" title="Proximity Warning demonstration" src="https://www.youtube.com/embed/Op22YCyyKvQ" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Op22YCyyKvQ" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></div>
+ 
+ 
+ 
+ <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>proximity.ino</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>proximity.ino</span><button class="copy" data-code="0"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="0">Download</button></div><pre tabindex="0"><code><span class="token-comment">// sources: in class assigments and Prof Berg&#39;s slide shows</span>
+<span class="token-keyword">#define</span> redled <span class="token-number">2</span>  <span class="token-comment">// ledppin</span>
+<span class="token-keyword">#define</span> greenled <span class="token-number">3</span>
+<span class="token-keyword">#define</span> blueled <span class="token-number">4</span>
+<span class="token-keyword">#define</span> TRIGGER_PIN <span class="token-number">9</span>                                <span class="token-comment">//pin for sensor</span>
+<span class="token-keyword">#define</span> ECHO_PIN <span class="token-number">10</span>                                  <span class="token-comment">//pin for sensor</span>
+<span class="token-keyword">#define</span> buzz <span class="token-number">11</span>                                      <span class="token-comment">//buzzer pin</span>
+<span class="token-keyword">#include</span> &lt;<span class="token-keyword">NewPing</span>.h&gt;                                 <span class="token-comment">// sensor library</span>
+<span class="token-keyword">#define</span> MAX_DISTANCE <span class="token-number">157</span>                             <span class="token-comment">// in inches</span>
+<span class="token-keyword">NewPing</span> sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);  <span class="token-comment">// sonar with the following parameters</span>
+
+<span class="token-keyword">void</span> setup() {
+  Serial.begin(<span class="token-number">9600</span>);       <span class="token-comment">// for serial miniro</span>
+  pinMode(redled, <span class="token-keyword">OUTPUT</span>);  <span class="token-comment">// leds are ouput</span>
+  pinMode(greenled, <span class="token-keyword">OUTPUT</span>);
+  pinMode(blueled, <span class="token-keyword">OUTPUT</span>);
+  pinMode(buzz, <span class="token-keyword">OUTPUT</span>);  <span class="token-comment">//buzzer is uutput</span>
+
+}
+
+<span class="token-keyword">void</span> loop() {
+
+  <span class="token-keyword">int</span> distance = sonar.ping_in();   <span class="token-comment">// store mt reading in varable called distacne</span>
+  Serial.print(<span class="token-string">&quot;The distance is &quot;</span>);  <span class="token-comment">// prints out what the distnace is</span>
+  Serial.print(distance);
+  Serial.println(<span class="token-string">&quot; in&quot;</span>);
+  delay(<span class="token-number">400</span>);<span class="token-comment">// alil delay so it dont print too fast</span>
+
+  <span class="token-keyword">if</span> (distance &gt;= <span class="token-number">17</span> &amp;&amp; distance &lt; <span class="token-number">157</span>) {  <span class="token-comment">// the safe zone</span>
+
+    analogWrite(greenled, <span class="token-number">255</span>);<span class="token-comment">// turn n green led only</span>
+    analogWrite(redled, <span class="token-number">0</span>);
+    analogWrite(blueled, <span class="token-number">0</span>);
+    digitalWrite(buzz, <span class="token-keyword">LOW</span>);<span class="token-comment">// dont rlly need this but for formality; no buzzer in safe distnace</span>
+    Serial.print(<span class="token-string">&quot;Safe zone   &quot;</span>);
+
+  }
+
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span> (distance &gt;= <span class="token-number">10</span> &amp;&amp; distance &lt; <span class="token-number">17</span>) {<span class="token-comment">// warning zone</span>
+
+    analogWrite(greenled, <span class="token-number">100</span>);<span class="token-comment">// this combo makes yelllowish color</span>
+    analogWrite(redled, <span class="token-number">255</span>);
+    analogWrite(blueled, <span class="token-number">0</span>);
+    digitalWrite(buzz, <span class="token-keyword">HIGH</span>);<span class="token-comment">// this attempts to simulate beeping on and off</span>
+    delay(<span class="token-number">150</span>);<span class="token-comment">// control the speed of beeping with delay</span>
+    digitalWrite(buzz, <span class="token-keyword">LOW</span>);
+    delay(<span class="token-number">150</span>);
+    Serial.print(<span class="token-string">&quot;Warning, a lil close   &quot;</span>);
+
+  } <span class="token-keyword">else</span> <span class="token-keyword">if</span> (distance &gt;= <span class="token-number">0</span> &amp;&amp; distance &lt; <span class="token-number">10</span>) {<span class="token-comment">//danger zone</span>
+
+    analogWrite(greenled, <span class="token-number">0</span>);
+    analogWrite(redled, <span class="token-number">255</span>);<span class="token-comment">// full red</span>
+    analogWrite(blueled, <span class="token-number">0</span>);
+    digitalWrite(buzz, <span class="token-keyword">HIGH</span>);
+    delay(<span class="token-number">50</span>);<span class="token-comment">// even faster beeping with delay</span>
+    digitalWrite(buzz, <span class="token-keyword">LOW</span>);
+    delay(<span class="token-number">50</span>);
+    Serial.print(<span class="token-string">&quot;STOP DANGER   &quot;</span>);
+  }
+}
+</code></pre></div></details></section><section class="story-block">
+ <div class="with-demo"><div class="story-text"><h2>Situational Awareness</h2><p>I used a 3D-printed bracket to mount the sensor on a servo motor. The Arduino recorded distances at 0°, 90°, and 180° and classified each direction as open or blocked using a 30 cm threshold.</p><p>With both sides blocked, the forward reading distinguished a corridor from a dead end. I displayed the result in the Arduino Serial Monitor.</p></div><div class="demo"><iframe width="640" height="360" loading="lazy" title="Situational Awareness demonstration" src="https://www.youtube.com/embed/15kZuafzmAg" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=15kZuafzmAg" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></div>
+ 
+ 
+ 
+ <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>surroundings.ino</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>surroundings.ino</span><button class="copy" data-code="1"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="1">Download</button></div><pre tabindex="0"><code><span class="token-comment">//In class assignments and Prof Berg’s slideshows</span>
+
+<span class="token-keyword">#define</span> TRIGGER_PIN <span class="token-number">9</span>  <span class="token-comment">// pin for sensor</span>
+<span class="token-keyword">#define</span> ECHO_PIN <span class="token-number">10</span>    <span class="token-comment">// pin for sensor</span>
+<span class="token-keyword">#include</span> &lt;<span class="token-keyword">Servo</span>.h&gt;
+<span class="token-keyword">#include</span> &lt;<span class="token-keyword">NewPing</span>.h&gt;      <span class="token-comment">// sensor library</span>
+<span class="token-keyword">#define</span> MAX_DISTANCE <span class="token-number">300</span>
+
+<span class="token-keyword">NewPing</span> sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);  <span class="token-comment">// sonar with the following parameters</span>
+<span class="token-keyword">Servo</span> myservo;  <span class="token-comment">// create servo object to control a servo</span>
+
+<span class="token-keyword">void</span> setup() {
+  myservo.attach(<span class="token-number">5</span>);   <span class="token-comment">// attaches the servo on pin 5 to the servo object</span>
+  Serial.begin(<span class="token-number">9600</span>);  <span class="token-comment">// for serial monitor</span>
+}
+
+<span class="token-keyword">void</span> loop() {
+  <span class="token-keyword">int</span> distance_0 = <span class="token-number">0</span>;<span class="token-comment">// initialize the distance at 0 first</span>
+  <span class="token-keyword">int</span> distance_90 = <span class="token-number">0</span>;
+  <span class="token-keyword">int</span> distance_180 = <span class="token-number">0</span>;
+
+  <span class="token-keyword">for</span> (<span class="token-keyword">int</span> i = <span class="token-number">0</span>; i &lt;= <span class="token-number">180</span>; i = i + <span class="token-number">90</span>) { <span class="token-comment">// this is our first scan thru from 0-180</span>
+    myservo.write(i); <span class="token-comment">// this tells the servo to go to this position &quot;i&quot;</span>
+    delay(<span class="token-number">220</span>);
+    <span class="token-keyword">int</span> target = sonar.ping_cm();<span class="token-comment">// this is where we store our distnace from the sensor</span>
+    <span class="token-keyword">if</span> (target == <span class="token-number">0</span>) target = <span class="token-number">300</span>;   <span class="token-comment">//this ensures that its actually detecting no object</span>
+
+    <span class="token-keyword">if</span> (i == <span class="token-number">0</span>) distance_0 = target;
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> (i == <span class="token-number">90</span>) distance_90 = target;
+    <span class="token-keyword">else</span> <span class="token-keyword">if</span> (i == <span class="token-number">180</span>) distance_180 = target;
+  }
+
+  <span class="token-keyword">bool</span> open_0   = (distance_0 &gt; <span class="token-number">30</span>);   <span class="token-comment">// this is saying i am open (no object) if my distance stored at that angle is greater than 30cm</span>
+  <span class="token-keyword">bool</span> open_90  = (distance_90 &gt; <span class="token-number">30</span>);
+  <span class="token-keyword">bool</span> open_180 = (distance_180 &gt; <span class="token-number">30</span>);
+
+  <span class="token-keyword">if</span> (open_0 &amp;&amp; open_90 &amp;&amp; open_180) {
+    Serial.println(<span class="token-string">&quot;open space&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span> (!open_0 &amp;&amp; !open_90 &amp;&amp; !open_180) {
+    Serial.println(<span class="token-string">&quot;Dead end&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span> (!open_0 &amp;&amp; open_90 &amp;&amp; !open_180) {
+    Serial.println(<span class="token-string">&quot;corridor&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span> (open_0 &amp;&amp; !open_90 &amp;&amp; open_180) {
+    Serial.println(<span class="token-string">&quot;wall ahead&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span> (open_0 &amp;&amp; !open_90 &amp;&amp; !open_180) {
+    Serial.println(<span class="token-string">&quot;left corner&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span> (!open_0 &amp;&amp; !open_90 &amp;&amp; open_180) {
+    Serial.println(<span class="token-string">&quot;right corner&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span>(!open_180&amp;&amp; open_90&amp;&amp;open_0) {
+    Serial.println(<span class="token-string">&quot;left wall&quot;</span>);
+  }
+  <span class="token-keyword">else</span> <span class="token-keyword">if</span>(open_180&amp;&amp; open_90&amp;&amp;!open_0){
+    Serial.println(<span class="token-string">&quot;right wall&quot;</span>);
+  }
+
+  <span class="token-keyword">for</span> (<span class="token-keyword">int</span> i = <span class="token-number">180</span>; i &gt;= <span class="token-number">0</span>; i = i - <span class="token-number">90</span>) {<span class="token-comment">// second run thru</span>
+    myservo.write(i);
+    delay(<span class="token-number">220</span>);
+  }
+}
+</code></pre></div></details></section><section class="story-block">
+ <div class="with-demo"><div class="story-text"><h2>Object Detector</h2><p>Pressing a button started a 180° sweep in 20° increments. The Arduino stored the first angle where it detected an object less than 30 cm away. After completing the sweep, the servo returned to that angle and paused. The RGB LED changed from red to green to indicate that the sensor was pointing at the object.</p></div><div class="demo"><iframe width="640" height="360" loading="lazy" title="Object Detector demonstration" src="https://www.youtube.com/embed/MgduP-ds7ds" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=MgduP-ds7ds" class="text-link" target="_blank" rel="noopener"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch on YouTube</a></div></div>
+ 
+ 
+ 
+ <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>object-search.ino</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>object-search.ino</span><button class="copy" data-code="2"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="2">Download</button></div><pre tabindex="0"><code><span class="token-keyword">#include</span> &lt;<span class="token-keyword">Servo</span>.h&gt;
+<span class="token-comment">// sources: In class assignments and Prof Berg’s slideshows</span>
+<span class="token-keyword">#define</span> butt <span class="token-number">12</span>
+<span class="token-keyword">#define</span> redled <span class="token-number">2</span>  <span class="token-comment">// ledppin</span>
+<span class="token-keyword">#define</span> greenled <span class="token-number">3</span>
+<span class="token-keyword">#define</span> blueled <span class="token-number">4</span>
+<span class="token-keyword">#define</span> TRIGGER_PIN <span class="token-number">9</span>                                <span class="token-comment">//pin for sensor</span>
+<span class="token-keyword">#define</span> ECHO_PIN <span class="token-number">10</span>                                  <span class="token-comment">//pin for sensor</span>
+<span class="token-keyword">#define</span> buzz <span class="token-number">11</span>                                      <span class="token-comment">//buzzer pin</span>
+<span class="token-keyword">#include</span> &lt;<span class="token-keyword">NewPing</span>.h&gt;                                 <span class="token-comment">// sensor library</span>
+<span class="token-keyword">#define</span> MAX_DISTANCE <span class="token-number">157</span>                             <span class="token-comment">// in inches</span>
+<span class="token-keyword">NewPing</span> sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);  <span class="token-comment">// sonar with the following parameters</span>
+<span class="token-keyword">Servo</span> myservo; <span class="token-comment">// create servo object to control a servo</span>
+
+<span class="token-keyword">void</span> setup() {
+  pinMode(butt, INPUT_PULLUP);
+  pinMode(redled, <span class="token-keyword">OUTPUT</span>);  <span class="token-comment">// leds are ouput</span>
+  pinMode(greenled, <span class="token-keyword">OUTPUT</span>);
+  pinMode(blueled, <span class="token-keyword">OUTPUT</span>);
+  myservo.attach(<span class="token-number">5</span>);  <span class="token-comment">// attaches the servo on pin 5 to the servo object</span>
+  Serial.begin(<span class="token-number">9600</span>);
+}
+
+<span class="token-keyword">void</span> loop() {
+  <span class="token-keyword">int</span> butt_read = digitalRead(butt);
+  <span class="token-keyword">bool</span> found = <span class="token-keyword">false</span>;
+  <span class="token-keyword">int</span> angle;<span class="token-comment">// to store out position</span>
+
+  <span class="token-keyword">if</span> (butt_read == <span class="token-keyword">LOW</span>) {<span class="token-comment">// if button is pressed</span>
+
+    <span class="token-keyword">for</span> (<span class="token-keyword">int</span> i = <span class="token-number">0</span>; i &lt;= <span class="token-number">180</span>; i = i + <span class="token-number">20</span>) {  <span class="token-comment">// this is our first scan thru from 0-180</span>
+      myservo.write(i);                      <span class="token-comment">// this tells the servo to go to this position &quot;i&quot;</span>
+      delay(<span class="token-number">220</span>);
+      <span class="token-keyword">int</span> target = sonar.ping_cm();  <span class="token-comment">// this is where we store our distnace from the sensor</span>
+
+      <span class="token-keyword">if</span> (target == <span class="token-number">0</span>) target = <span class="token-number">300</span>;  <span class="token-comment">//this ensures that its actually detecting no object</span>
+      <span class="token-keyword">if</span> (target &lt; <span class="token-number">30</span>) {
+        <span class="token-keyword">if</span> (!found) {<span class="token-comment">// if we have nnot found an object</span>
+          found = <span class="token-keyword">true</span>;
+          angle = i;}}<span class="token-comment">// this is where our angle is</span>
+
+      <span class="token-keyword">else</span> {  <span class="token-comment">//tracking mode</span>
+        digitalWrite(greenled, <span class="token-keyword">LOW</span>);
+        digitalWrite(redled, <span class="token-keyword">HIGH</span>);
+      }
+    }
+    <span class="token-keyword">if</span> (found) {
+      digitalWrite(greenled, <span class="token-keyword">HIGH</span>);
+      digitalWrite(redled, <span class="token-keyword">LOW</span>);
+      myservo.write(angle);<span class="token-comment">// keep my servo at this position if found</span>
+      delay(<span class="token-number">500</span>);
+      <span class="token-keyword">while</span> (<span class="token-keyword">true</span>);}
+
+    <span class="token-keyword">for</span> (<span class="token-keyword">int</span> i = <span class="token-number">180</span>; i &gt;= <span class="token-number">0</span>; i = i - <span class="token-number">20</span>) {  <span class="token-comment">// second run thru</span>
+      myservo.write(i);
+      delay(<span class="token-number">220</span>);
+      <span class="token-keyword">int</span> target = sonar.ping_cm();   <span class="token-comment">// this is where we store our distnace from the sensor</span>
+      <span class="token-keyword">if</span> (target == <span class="token-number">0</span>) target = <span class="token-number">300</span>;  <span class="token-comment">//this ensures that its actually detecting no object</span>
+      <span class="token-keyword">if</span> (target &lt; <span class="token-number">30</span>) {
+        <span class="token-keyword">if</span> (!found) {
+          found = <span class="token-keyword">true</span>;
+          angle = i;
+
+      } <span class="token-keyword">else</span> {
+        digitalWrite(greenled, <span class="token-keyword">LOW</span>);
+        digitalWrite(redled, <span class="token-keyword">HIGH</span>);
+      }
+    }
+    <span class="token-keyword">if</span> (found) {
+      digitalWrite(greenled, <span class="token-keyword">HIGH</span>);
+      digitalWrite(redled, <span class="token-keyword">LOW</span>);
+      myservo.write(angle);
+      delay(<span class="token-number">500</span>);
+      <span class="token-keyword">while</span> (<span class="token-keyword">true</span>);
+
+    }
+  }
+
+}
+<span class="token-comment">//button=0;</span>
+}
+</code></pre></div></details></section></div>
+  <section class="more-work"><div class="section-line"><h2>More projects</h2><a href="./projects.html" data-page="projects" class="text-link all-link" ><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>View all projects</a></div><div class="project-grid "><a href="./integrated-robotics.html" data-page="integrated-robotics" class="project-card" data-cat="Mechatronics/Controls" aria-label="Integrated Robotics Control"><div class="art  crop-robot"><img loading="eager" src="./robot-lab.jpg" alt="Our robot and handheld radio controller on the workbench."></div><div class="card-copy"><p class="category">Mechatronics</p><h3>Integrated Robotics Control</h3></div></a><a href="./cart-control.html" data-page="cart-control" class="project-card" data-cat="Mechatronics/Controls" aria-label="Heavy-Load Cart Control"><div class="art  crop-drawing"><img loading="eager" src="./cart.png" alt="Dimensioned engineering drawing of the proposed cart."></div><div class="card-copy"><p class="category">Control Systems</p><h3>Heavy-Load Cart Control</h3></div></a><a href="./vehicle-impact.html" data-page="vehicle-impact" class="project-card" data-cat="Finite Element Analysis (FEA)" aria-label="Vehicle Crash Analysis"><div class="art  crop-stress"><img loading="eager" src="./displacement.png" alt="Displacement across the simulated vehicle shell."></div><div class="card-copy"><p class="category">Finite Element Analysis (FEA)</p><h3>Vehicle Crash Analysis</h3></div></a></div></section></div></main><footer><div class="container"><div class="footer-top"><div class="contact-links"><a class="text-link" href="mailto:tronnach@gmu.edu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>tronnach@gmu.edu</a><a class="text-link" href="https://www.linkedin.com/in/tronnach/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM5 9h3v10H5zm1.5-4.8a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 9h2.9v1.4a3.5 3.5 0 0 1 3-1.65c3.1 0 3.6 2 3.6 4.7V19h-3.1v-4.85c0-1.15-.02-2.65-1.6-2.65-1.65 0-1.75 1.26-1.75 2.55V19H10.1z" fill-rule="evenodd"/></svg>LinkedIn</a><a class="text-link" href="https://scholar.google.com/citations?user=h0VoHsgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M9 12h6m-6 4h6"/></svg>Google Scholar</a></div></div>
+ <div class="footer-base"><span>© 2026 Daniel Ronnachatchai</span><div><a href="./index.html" data-page="home" class="" >Home</a><a href="./projects.html" data-page="projects" class="" >Projects</a><a href="./resume.html" data-page="resume" class="" >Resume</a><a href="./about.html" data-page="about" class="" >About Me</a></div></div></div></footer><dialog class="contact-modal" aria-label="Contact Daniel Ronnachatchai"><button class="round close" aria-label="Close contact details"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button><h2>Get in touch</h2>
+ <div class="contact-mail"><a class="text-link" href="mailto:tronnach@gmu.edu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>tronnach@gmu.edu</a><button class="copy" data-email aria-label="Copy email address"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button></div><a class="text-link" href="https://www.linkedin.com/in/tronnach/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM5 9h3v10H5zm1.5-4.8a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 9h2.9v1.4a3.5 3.5 0 0 1 3-1.65c3.1 0 3.6 2 3.6 4.7V19h-3.1v-4.85c0-1.15-.02-2.65-1.6-2.65-1.65 0-1.75 1.26-1.75 2.55V19H10.1z" fill-rule="evenodd"/></svg>LinkedIn</a></dialog>
+ <dialog class="viewer" aria-label="Photo viewer"><div class="view-controls"><button class="round close" aria-label="Close viewer"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <button class="round back" aria-label="Previous image"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button class="round forward" aria-label="Next image"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></dialog></div>
+<script src="./content.js?v=flat1"></script>
+<script src="./site.js?v=flat1"></script>
+</body>
+</html>
