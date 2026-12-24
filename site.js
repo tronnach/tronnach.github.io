@@ -120,7 +120,120 @@ function mount(data,page=document.body.dataset.page||'home',goTo=null){
   return {text:blocks.join(''),remaining:s.images.filter(im=>!used.has(im))};
  }
   const table=(rows='')=>'<div class="gridwrap" tabindex="0"><table>'+rows.split(/\r?\n/).map((r,n)=>'<tr>'+r.split('|').map((v,j)=>!n||!j?'<th scope="'+(n?'row':'col')+'">'+esc(v)+'</th>':'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+ function plateDeck(s){
+  const groups=s.images.filter(g=>g.links);
+  const title=`<div class="story-text"><h2>${esc(s.heading)}</h2>${paragraphs(s.body)}</div>`;
+  if(s.nodeDeck&&!s.transient){
+   const keyFigure=figures(s.images.filter(im=>im.nodeKey));
+   const types={
+    1:'Upper-left corner with convection on both edges',
+    2:'Top surface with convection',
+    24:'Upper-right corner with convection on top and insulation on the right',
+    25:'Left surface with convection',
+    26:'Interior nodes with conduction on all four sides',
+    48:'Insulated right surface',
+    49:'Lower-left corner with convection on both edges',
+    50:'Bottom surface with convection on the left half and insulation on the right half',
+    51:'Insulated bottom surface',
+    72:'Lower-right corner with insulation on both edges'
+   };
+   const panels=groups.map((g,i)=>{
+    const range=g.start===g.end?'Node '+g.n:'Nodes '+g.start+'–'+g.end;
+    const sketch={...g,alt:range+' · '+(types[g.start]||g.title),hideCaption:false};
+    return '<article class="hp-slide" '+(i?'hidden':'')+'>'+zoomImage(sketch,'hp-sketch')+'</article>';
+   }).join('');
+   return `<section class="story-block" id="plate-method"><div class="pw-kicker">Numerical method</div>${title}${keyFigure}<div class="hp hp-map" tabindex="0" role="region" aria-label="Control volume sketches">
+   <div class="hp-bar"><b>Δx = 2Δy</b><span>Δx = 25.4 mm · Δy = 12.7 mm</span></div>
+   <div class="hp-scroll"><div class="hp-grid">${Array.from({length:72},(_,j)=>{
+    const i=groups.findIndex(g=>j+1>=g.start&&j+1<=g.end);
+    return `<button data-group="${i}" aria-label="Node ${j+1}, region ${i+1}" aria-pressed="${i===0}">${j+1}</button>`;
+   }).join('')}</div></div><div aria-live="polite" class="hp-pages">${panels}</div></div></section>`;
+  }
+  return '';
+ }
+ function plateWalk(p){
+  const get=n=>p.sections.find(s=>s.part===n)||{images:[]};
+  const nodes=get(8).images;
+  const nav={1:['overview','Overview'],31:['method','Numerical method'],5:['steady','Steady state'],8:['transient','Transient'],12:['conclusion','Conclusion']};
+  const math=x=>`<div class="hp-eq">${x}</div>`;
+  const cards=rows=>'<div class="pw-stats">'+rows.map(([x,y,part])=>`<div>${part?'<small>Part '+part+'</small>':''}<b>${x}</b><span>${y}</span></div>`).join('')+'</div>';
+  const label=g=>g.start===g.end?'Node '+g.n:'Nodes '+g.start+'–'+g.end;
+  const weights=[
+   ['u/2','v/2'],['u/2','u/2','v'],['u/2','v/2'],['u','v/2','v/2'],['u','u','v','v'],['u','v/2','v/2'],['u/2','v/2'],['u/2','u/2','v'],['u/2','u/2','v'],['u/2','v/2']];
+  const beta=['(Bx + By)/2','Bx','Bx/2','By','','','(Bx + By)/2','Bx/2','',''];
+  const vol=[4,2,4,2,1,2,4,2,2,4];
+  function eq(g,tr){
+   const i=[1,4,24,25,26,48,49,50,58,72].indexOf(g.n);
+   if(i<0)return '';
+   if(!tr){
+    const center=['(u + v + Bx + By)/2','u + v + Bx','(u + v + Bx)/2','u + v + By','2(u + v)','u + v','(u + v + Bx + By)/2','u + v + Bx/2','u + v','(u + v)/2'][i];
+    const entries=g.links.map(([id],j)=>({id,w:weights[i][j]})).sort((a,b)=>a.id-b.id);
+    const symbol=(letter,id)=>letter+'<sub>'+id+'</sub>';
+    const term=id=>symbol('a',id)+symbol('T',id);
+    const row=entries.map(e=>term(e.id)).join(' + ')+' − '+term(g.n)+' = '+symbol('c',g.n);
+    const constant='−'+(beta[i]?'('+beta[i]+')T<sub>∞</sub> − ':'')+'G'+(vol[i]===1?'':'/'+vol[i]);
+    const lhs=entries.map(e=>(e.w.length>1?'('+e.w+')':e.w)+symbol('T',e.id)).join(' + ');
+    const expanded=lhs+' − ['+center+']'+symbol('T',g.n)+' = '+constant;
+    return math(row)+math(expanded);
+   }
+   const symbol=(name,id)=>name+'<sub>'+id+'</sub>';
+   const temp=id=>symbol('T',id)+'<sup>p</sup>';
+   const near=g.links.map(([id,w])=>({id,w:(w===2||w===8?'2':'')+(Math.abs(id-g.n)===1?'Fx':'Fy')})).sort((a,b)=>a.id-b.id);
+   const rhs=' = '+symbol('T',g.n)+'<sup>p+1</sup>';
+   const row=near.map(e=>symbol('a',e.id)+temp(e.id)).join(' + ')+' − '+symbol('a',g.n)+temp(g.n)+' + '+symbol('c',g.n)+rhs;
+   const loss=['Ux + Uy','Uy','Uy','Ux','','','Ux + Uy','Uy/2','',''][i];
+   const center='2Fx + 2Fy'+(loss?' + '+loss:'')+' − 1';
+   const constant=(loss?'('+loss+')T<sub>∞</sub> + ':'')+'S';
+   const expanded=near.map(e=>e.w+temp(e.id)).join(' + ')+' − ['+center+']'+temp(g.n)+' + '+constant+rhs;
+   const bound=['r + rx + ry','r + ry','r + ry','r + rx','r','r','r + rx + ry','r + ry/2','r','r'][i];
+   return math(row)+math(expanded)+'<p>Time-step limit for this group</p>'+math('Δt ≤ 1 / ('+bound+') ≈ '+g.limit.toFixed(7)+' s');
+  }
+  function balances(tr){
+   return '<div class="plate-list">'+nodes.map(g=>'<details><summary><span>'+label(g)+'</span>'+esc(g.title)+'</summary><p>'+esc(g.desc)+'</p>'+eq(g,tr)+'</details>').join('')+'</div>';
+  }
+  const extra=s=>{
+   switch(s.part){
+    case 1:return cards([['Steady state','Where are the hottest and coolest points?',1],['Transient','How long does the plate take to warm up?',2]]);
+    case 2:return table('Parameter|Symbol|Value\nLength × height|L × H|584.2 × 25.4 mm\nDepth modeled|W|1 m\nConductivity|k|238 W/(m·K)\nConvection coefficient|h|10.45 W/(m²·K)\nHeat generation|q̇|206,202 W/m³\nAmbient temperature|T∞|298.15 K\nDensity|ρ|2,700 kg/m³\nSpecific heat|cₚ|900 J/(kg·K)');
+    case 5:return math('Ė<sub>in</sub> − Ė<sub>out</sub> + Ė<sub>gen</sub> = 0')+
+     math('Ė<sub>gen</sub> = q̇V<sub>plate</sub> = Q̇<sub>top</sub> + Q̇<sub>left</sub> + Q̇<sub>bottom, exposed</sub>')+
+     '<p>At each node, we also account for conduction from neighboring cells. Taking heat flow into the cell as positive gives</p>'+
+     math('Q̇<sub>W</sub> + Q̇<sub>E</sub> + Q̇<sub>S</sub> + Q̇<sub>N</sub> + hA<sub>exp</sub>(T<sub>∞</sub> − T<sub>m,n</sub>) + q̇V<sub>m,n</sub> = 0')+
+     '<div class="plate-list"><details><summary>Heat transfer across the four faces</summary><p>The index m increases to the right and n increases upward. Each face conducts heat according to its shared area and the temperature difference between nodes.</p>'+
+     math('Q̇<sub>W</sub> = (kA<sub>W</sub>/Δx)(T<sub>m−1,n</sub> − T<sub>m,n</sub>)<br>Q̇<sub>E</sub> = (kA<sub>E</sub>/Δx)(T<sub>m+1,n</sub> − T<sub>m,n</sub>)<br>Q̇<sub>S</sub> = (kA<sub>S</sub>/Δy)(T<sub>m,n−1</sub> − T<sub>m,n</sub>)<br>Q̇<sub>N</sub> = (kA<sub>N</sub>/Δy)(T<sub>m,n+1</sub> − T<sub>m,n</sub>)')+
+     '<p>Each A is the area shared with the corresponding neighbor. At a boundary, omit the conduction term for the missing neighbor. An insulated face carries no heat. Only exposed surfaces contribute to A<sub>exp</sub>.</p>'+
+     '</details><details><summary>MATLAB coefficients and grid spacing</summary><p>Δx = 25.4 mm and Δy = 12.7 mm. Dividing the net heat rate by kW, where W is the plate depth, gives the scaled balance R<sub>m,n</sub>.</p>'+
+     table('Symbol|Definition|Meaning\nu|Δy/Δx = 0.5|Horizontal conduction weight\nv|Δx/Δy = 2|Vertical conduction weight\nBx|hΔx/k|Biot number based on Δx\nBy|hΔy/k|Biot number based on Δy\nG|q̇ΔxΔy/k|Scaled generation in a full cell')+
+     '<p>Half cells contribute G/2 and quarter cells contribute G/4.</p></details></div>'+
+     '<h3>Nodal equations</h3><p>Each balance gives one row of A T = C. We group the unknown temperatures on the left and the known convection and generation terms on the right. Expand a node type to see the row and its MATLAB coefficients.</p>'+balances(false);
+    case 6:return math('A T = C')+table('Matrix|Size|Role\nA|72 × 72|Neighbor and center coefficients\nT|72 × 1|Unknown temperatures\nC|72 × 1|Air temperature and generation terms')+'<p>We assembled the five diagonals with <code>diag</code> and used <code>T = A &#92; C</code> to solve the system. Reordering the rows places the bottom of the plate at y = 0 on the plot.</p>';
+    case 7:return cards([['479.50 °C','Coolest · Node 1'],['490.54 °C','Hottest · Node 72'],['11.04 °C','Temperature spread']])+'<h3>Energy conservation check</h3><p>The simulated plate generates 3,059.7655 W per meter of depth. Adding the losses through the top, left and exposed bottom surfaces gives the same 3,059.7655 W to four decimal places. The contour scale is in kelvin. Subtract 273.15 to convert to Celsius.</p>';
+    case 8:return math('Ė<sub>in</sub> − Ė<sub>out</sub> + Ė<sub>gen</sub> = Ė<sub>st</sub>')+
+      math('q̇V<sub>plate</sub> − Q̇<sub>out</sub><sup>p</sup> = Σ ρc<sub>p</sub>V<sub>m,n</sub> (T<sub>m,n</sub><sup>p+1</sup> − T<sub>m,n</sub><sup>p</sup>)/Δt')+
+      '<p>We started at 298.15 K and used forward Euler to advance all 72 nodes together. The indices (m, n) locate a node. Superscripts p and p + 1 mark the current and next time steps.</p>'+
+      '<div class="plate-list"><details><summary>Energy balance at a single node</summary>'+
+      math('Q̇<sub>W</sub><sup>p</sup> + Q̇<sub>E</sub><sup>p</sup> + Q̇<sub>S</sub><sup>p</sup> + Q̇<sub>N</sub><sup>p</sup> + hA<sub>exp</sub>(T<sub>∞</sub> − T<sub>m,n</sub><sup>p</sup>) + q̇V<sub>m,n</sub> = ρc<sub>p</sub>V<sub>m,n</sub>(T<sub>m,n</sub><sup>p+1</sup> − T<sub>m,n</sub><sup>p</sup>)/Δt')+
+      '<p>Each conduction term uses the same face area and spacing as the steady-state balance. All heat rates use temperatures at the start of the step.</p></details><details><summary>Fourier numbers and MATLAB coefficients</summary>'+
+      table('Symbol|Definition|Meaning\nα|k/(ρcₚ)|Thermal diffusivity\nFx, Fy|αΔt/Δx², αΔt/Δy²|Fourier numbers\nBx, By|hΔx/k, hΔy/k|Biot numbers\nUx, Uy|2BxFx, 2ByFy|Convection weights\nS|q̇Δt/(ρcₚ)|Temperature rise from generation per step')+
+      '<p>With the minus sign in the coefficient form, −a at the center equals the MATLAB main diagonal, 1 − 2Fx − 2Fy − β. The constant is c = βT∞ + S. The exposed faces determine β.</p></details>'+
+      '<details><summary>Time-step stability limits</summary><p>The center weight must remain nonnegative. We selected the smallest allowable step across all ten groups.</p>'+
+      math('r = 2α(1/Δx² + 1/Δy²)<br>rx = 2h/(ρcₚΔx)　 ·　 ry = 2h/(ρcₚΔy)')+
+      table('Group|Location|Limit (s)\n'+nodes.map(g=>label(g)+'|'+g.title+'|'+g.limit.toFixed(7)).join('\n'))+'</details></div>'+
+      '<h3>Transient nodal equations</h3><p>Nodes 1 and 49 set the time step for the whole grid at approximately 0.6582733 s. Expand a group to see its update equation, substituted coefficients and stability limit.</p>'+balances(true);
+    case 10:return '<ol class="pw-flow"><li>Start at 298.15 K</li><li>Update all 72 nodes</li><li>Advance by Δt</li><li>Check mean error</li></ol><p>Repeat the update while the mean error is at least 5%. Stop at the first step below 5%.</p>';
+    case 11:return cards([['0.6583 s','Time step'],['24,767','Updates'],['4.53 h','Time to the 5% threshold']])+'<p>This is a practical warm-up criterion. Individual nodes can still be warming at that point.</p>';
+    default:return '';
+   }
+  };
+  return '<nav class="pw-nav" aria-label="Heat transfer sections">'+[1,31,5,8,12].map(n=>nav[n]).map(([id,name])=>`<a href="#plate-${id}">${name}</a>`).join('')+'</nav><div class="pw">'+p.sections.map(s=>{
+   if(!s.part)return section(s);
+   if(s.part===31)return plateDeck(s);
+   const n=s.part;
+   return `<section class="story-block" ${nav[n]?'id="plate-'+nav[n][0]+'"':''}><div class="pw-kicker">${n<3?'Overview':n<5?'Numerical method':n<8?'Part I · Steady state':n<12?'Part II · Transient':'Conclusion'}</div><h2>${esc(s.heading)}</h2><div class="${n===2?'pw-example':''}"><div>${paragraphs(s.body)}</div>${s.images.length&&!s.nodeDeck?figures(s.images):''}</div>${s.video?video(s):''}${extra(s)}${s.code?codeBlock(s):''}</section>`;
+  }).join('')+'</div>';
+ }
  const section=s=>{
+  if(s.nodeDeck||s.steadyPanel)return plateDeck(s);
   const rendered=s.formatted?formattedSection(s):{text:paragraphs(s.body),remaining:s.images||[]};
   return `<section class="story-block${s.cartMath?" cart-math":s.handwork?" truss-handwork":""}">
  <div class="${s.video?'with-demo':''}"><div class="story-text"><h2>${esc(s.heading)}</h2>${rendered.text}</div>${s.video?video(s):''}</div>
@@ -189,8 +302,8 @@ function mount(data,page=document.body.dataset.page||'home',goTo=null){
   const report=p.id==='foam-recycling'?paperLink:p.report?`<a class="btn primary" href="${asset(p.report)}" download>${icon('file',18)}${esc(p.reportLabel||'Project report')} (PDF)</a>`:'';
   return `<div class="container detail">${link('projects',icon('grid',17)+'All projects','text-link')}
   <section class="detail-intro ${p.hideDetailCover?'text-only-intro':''}"><div class="detail-info"><p class="category">${esc(p.category)}${p.status?' · '+esc(p.status):''}</p><h1>${esc(p.title)}</h1><p class="intro">${esc(p.summary)}</p><div class="meta">${p.setting?`<p>${esc(p.setting)}</p>`:''}${p.tools?`<p>${esc(p.tools)}</p>`:''}</div>${report}</div>
-  ${p.cover&&!p.hideDetailCover?zoomImage({src:p.cover,alt:p.alt},`main-picture crop-${esc(p.crop)}`,false):''}</section>
-  <div class="story">${p.id==="integrated-robotics"?roboticsStory(p.sections):p.sections.filter(s=>s.heading||s.body||s.code||s.video||s.images?.length).map(p.id==='thermal-interfaces'?baeSection:p.id==='foam-recycling'?foamSection:section).join('')}</div>
+  ${p.cover&&!p.hideDetailCover?zoomImage({src:p.cover,alt:p.alt,hideCaption:p.id==='heat-conduction'},`main-picture crop-${esc(p.crop)}`,false):''}</section>
+  <div class="story">${p.id==="heat-conduction"&&p.heatRevision>=7?plateWalk(p):p.id==="integrated-robotics"?roboticsStory(p.sections):p.sections.filter(s=>s.heading||s.body||s.code||s.video||s.images?.length).map(p.id==='thermal-interfaces'?baeSection:p.id==='foam-recycling'?foamSection:section).join('')}</div>
   <section class="more-work"><div class="section-line"><h2>More projects</h2>${allProjects}</div>${grid(next)}</section></div>`;
  };
  const dialog=`<dialog class="contact-modal" aria-label="Contact ${esc(data.name)}"><button class="round close" aria-label="Close contact details">${icon('close')}</button><h2>Get in touch</h2>
@@ -201,6 +314,62 @@ function mount(data,page=document.body.dataset.page||'home',goTo=null){
  const markup=current?content:hero()+content;
  element.innerHTML=`<a class="skip" href="#main">Skip to content</a>${nav()}<main id="main">${markup}</main>${footer()}${dialog}`;
  const toggle=q('.menu-toggle');
+ // Build the links from rendered headings so grouped trials, new sections and editor changes stay in sync.
+ if(current && current.id!=='heat-conduction'){
+  const short=new Map(Object.entries({
+   'Turning at a wall':'Wall turn','Obstacle Course':'Obstacle course','Object Retrieval':'Object retrieval','Earlier Attempts':'Earlier attempts',
+   'Why the geometry mattered':'Geometry','Where the shell folded':'Deformation','Reading the displacement plot':'Displacement',
+   'Designing a test specimen':'Specimen design','Controlling the magnetic field':'Magnetic field','Finishing the samples':'Sample finishing',
+   'Problem Statement':'Problem','Paste Trade Study':'Paste trade study','Concept Development':'Concept','CAD Design':'CAD design','Next Steps':'Next steps',
+   'Proposed Solution':'Solution','Modeling Assumptions':'Assumptions','Mathematical Model':'Model','Cart Design and Materials':'Cart design',
+   'Controller Design and Tuning':'Controller','Simulation Results':'Results',
+   'Proximity Warning':'Proximity warning','Situational Awareness':'Situational awareness','Object Detector':'Object detector',
+   'Midsole Fabrication and Testing':'Midsole','Cushioning and Rebound':'Cushioning','Outsole Fabrication':'Outsole',
+   'Wear and Traction on Ice':'Ice traction','Conclusions and Limitations':'Conclusions',
+   'Hand Calculations':'Hand calculations','MATLAB Verification':'MATLAB','Model Limitations':'Limitations'
+  }));
+  const story=q('.story');
+  const sections=all('.story .story-block').map(block=>({
+   block,title:block.querySelector('h2')?.textContent.trim().replace(/^\d+\s*[—–-]\s*/,'')
+  })).filter(item=>item.title);
+  if(story && sections.length>1){
+   const bar=document.createElement('nav');
+   bar.className='pw-nav project-contents';
+   bar.setAttribute('aria-label','Project sections');
+   const ids=new Set();
+   for(const {block,title} of sections){
+    const label=short.get(title)||title;
+    const base='section-'+(label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'topic');
+    let id=base, suffix=2;
+    while(ids.has(id))id=base+'-'+suffix++;
+    ids.add(id);
+    block.id=id;
+    const a=document.createElement('a');
+    a.href='#'+id;
+    a.textContent=label;
+    a.title=title;
+    bar.append(a);
+   }
+   story.prepend(bar);
+  }
+ }
+ const jumps=all('.pw-nav a');
+ if(jumps.length){
+  const targets=jumps.map(a=>q(a.getAttribute('href')));
+  function highlight(){
+   let i=0;
+   targets.forEach((el,j)=>{if(el&&el.getBoundingClientRect().top<=110)i=j});
+   jumps.forEach((a,j)=>{
+    if(j===i&&!a.classList.contains('pw-active')){
+     a.parentElement.scrollLeft=a.offsetLeft-(a.parentElement.clientWidth-a.offsetWidth)/2;
+    }
+    a.classList.toggle('pw-active',i===j);
+    if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+   });
+  }
+  jumps.forEach((a,i)=>listen(a,'click',e=>{if(targets[i]&&!e.ctrlKey&&!e.metaKey){e.preventDefault();targets[i].scrollIntoView({block:'start'})}}));
+  listen(window,'scroll',highlight,{passive:true});highlight();
+ }
  const projectNav=q('.project-nav'),projectTrigger=q('.project-trigger'),projectLinks=q('#project-links');
  const setProjectsOpen=show=>{
   projectTrigger.setAttribute('aria-expanded',String(show));
@@ -232,6 +401,24 @@ function mount(data,page=document.body.dataset.page||'home',goTo=null){
   listen(node,'touchstart',e=>{start=e.touches[0]},{passive:true});
   listen(node,'touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.6)fn(dx>0?-1:1);start=null},{passive:true});
  }
+ all('.hp').forEach(deck=>{
+  const slides=[...deck.querySelectorAll('.hp-slide')];
+  let index=0;
+  function select(n){
+   index=(n+slides.length)%slides.length;
+   slides.forEach((el,i)=>el.hidden=i!==index);
+   deck.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.group===index));
+   const box=deck.querySelector('.hp-scroll'), active=box.querySelector('[aria-pressed=true]');
+   if(active)box.scrollLeft+=active.getBoundingClientRect().left-box.getBoundingClientRect().left-box.clientWidth/2+active.clientWidth/2;
+  }
+  listen(deck,'click',e=>{
+   const b=e.target.closest('button');
+   if(b?.dataset.step)select(index+Number(b.dataset.step));
+   else if(b?.dataset.group!==undefined)select(+b.dataset.group);
+  });
+  listen(deck,'keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();select(index+(e.key==='ArrowLeft'?-1:1))}});
+  swipe(deck.querySelector('.hp-pages'),d=>select(index+d));
+ });
  const viewer=q('.viewer');let chosen=0;
  function display(n){
   chosen=(n+pictures.length)%pictures.length;

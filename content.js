@@ -200,8 +200,8 @@ window.PORTFOLIO = {
       "id": "vehicle-impact",
       "title": "Vehicle Crash Analysis",
       "category": "Finite Element Analysis (FEA)",
-      "tools": "ANSYS Explicit Dynamics, Inventor",
-      "setting": "Team project · ME 445",
+      "tools": "",
+      "setting": "Autodesk Inventor, Ansys Explicit Dynamics",
       "summary": "We modeled the first 10 milliseconds of a frontal impact to find where a simplified steel car body would begin to fold.",
       "cover": "media/stress.png",
       "alt": "Equivalent stress across the vehicle shell during impact.",
@@ -263,9 +263,10 @@ window.PORTFOLIO = {
           "code": ""
         }
       ],
-      "report": "files/vehicle-impact.pdf",
-      "reportLabel": "Project report",
-      "status": ""
+      "report": "",
+      "reportLabel": "",
+      "status": "10/2026-12/2026",
+      "vehicleHeaderUpdated": true
     },
     {
       "id": "fiber-alignment",
@@ -778,41 +779,648 @@ window.PORTFOLIO = {
       "id": "heat-conduction",
       "title": "2D Heat Conduction",
       "category": "Heat transfer",
-      "tools": "MATLAB, finite differences",
-      "setting": "Team project · Heat transfer",
-      "summary": "Our team modeled how temperature varies across a hot plate during warm-up and at steady state.",
-      "cover": "media/nodes.png",
-      "alt": "The 72-node hot plate grid grouped by boundary condition.",
+      "tools": "",
+      "setting": "MATLAB, Finite Difference Method",
+      "summary": "How evenly does a hot plate heat up, and how long does it take? We will be using MATLAB and the Finite Difference Method to answer these questions.",
+      "cover": "media/finite-difference-grid.webp",
+      "alt": "Finite difference grid with a magnified control volume and four neighboring nodes.",
       "crop": "nodes",
       "sections": [
         {
-          "heading": "Nine types of nodes",
-          "body": "The plate has 72 nodes, but many share the same neighbors and boundary conditions. We grouped them into nine types and wrote one energy balance for each. That made it easier to check the corner, edge, interior, and insulated-boundary equations.",
+          "heading": "What happens when the plate heats up?",
+          "body": "Our team modeled an electrically heated aluminum plate in MATLAB. Heat leaves some surfaces while insulation blocks others. Therefore a single average temperature of the plate is insufficient as it would hide the difference between the hottest and coolest points.",
+          "images": [],
+          "video": "",
+          "code": "",
+          "filename": "",
+          "part": 1
+        },
+        {
+          "heading": "Where heat enters and leaves",
+          "body": "We divided a 584.2 × 25.4 mm cross section into a grid of 24 columns and 3 rows. Heat was generated throughout the plate at 206,202 W/m³. The top, left edge and first 25.4 mm of the bottom lost heat to air at 25 °C. The remaining surfaces were insulated.",
+          "images": [
+            {
+              "src": "media/plate-geometry-air.png",
+              "alt": "Hot Plate Geometry",
+              "hideCaption": false
+            }
+          ],
+          "video": "",
+          "code": "",
+          "filename": "",
+          "part": 2
+        },
+        {
+          "heading": "Ten unique node types",
+          "body": "Nodes with the same neighbors and boundary conditions share one equation. Select a number to highlight its group and see a representative sketch. Try node 50, where only half of the bottom face is exposed to air.",
+          "images": [
+            {
+              "src": "media/plate-1.png",
+              "alt": "Node 1 · Upper left corner · Δx = 2Δy",
+              "title": "Upper left corner",
+              "desc": "Both exposed edges lose heat to air. The corner contains one quarter of a full cell.",
+              "start": 1,
+              "end": 1,
+              "n": 1,
+              "links": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  25,
+                  8
+                ]
+              ],
+              "bx": 2,
+              "by": 8,
+              "T": 479.5
+            },
+            {
+              "src": "media/plate-2.png",
+              "alt": "Node 4 · Top edge · Δx = 2Δy",
+              "title": "Top edge",
+              "desc": "Air cools the top face. The half-height cell doubles the weight of the neighbor below.",
+              "start": 2,
+              "end": 23,
+              "n": 4,
+              "links": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  28,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 8,
+              "T": 481.98
+            },
+            {
+              "src": "media/plate-3.png",
+              "alt": "Node 24 · Upper right corner · Δx = 2Δy",
+              "title": "Upper right corner",
+              "desc": "Only the top face loses heat to air. The right face is insulated.",
+              "start": 24,
+              "end": 24,
+              "n": 24,
+              "links": [
+                [
+                  23,
+                  2
+                ],
+                [
+                  48,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 8,
+              "T": 490.28
+            },
+            {
+              "src": "media/plate-4.png",
+              "alt": "Node 25 · Left edge · Δx = 2Δy",
+              "title": "Left edge",
+              "desc": "The left face loses heat to air. The half-width cell doubles the weight of the eastern neighbor.",
+              "start": 25,
+              "end": 25,
+              "n": 25,
+              "links": [
+                [
+                  26,
+                  2
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  49,
+                  4
+                ]
+              ],
+              "bx": 2,
+              "by": 0,
+              "T": 479.64
+            },
+            {
+              "src": "media/plate-5.png",
+              "alt": "Node 26 · Interior · Δx = 2Δy",
+              "title": "Interior",
+              "desc": "All four neighbors conduct heat. Halving the vertical spacing gives each vertical neighbor four times the horizontal weight.",
+              "start": 26,
+              "end": 47,
+              "n": 26,
+              "links": [
+                [
+                  25,
+                  1
+                ],
+                [
+                  27,
+                  1
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  50,
+                  4
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 480.36
+            },
+            {
+              "src": "media/plate-6-dy.png",
+              "alt": "Node 48 · Right edge · Δx = 2Δy",
+              "title": "Right edge",
+              "desc": "The insulated right face carries no heat. The western neighbor supplies the only horizontal conduction term.",
+              "start": 48,
+              "end": 48,
+              "n": 48,
+              "links": [
+                [
+                  47,
+                  2
+                ],
+                [
+                  24,
+                  4
+                ],
+                [
+                  72,
+                  4
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 490.48
+            },
+            {
+              "src": "media/plate-7.png",
+              "alt": "Node 49 · Lower left corner · Δx = 2Δy",
+              "title": "Lower left corner",
+              "desc": "Both the left and bottom faces exchange heat with air. Heat also flows through the north and east faces.",
+              "start": 49,
+              "end": 49,
+              "n": 49,
+              "links": [
+                [
+                  50,
+                  2
+                ],
+                [
+                  25,
+                  8
+                ]
+              ],
+              "bx": 2,
+              "by": 8,
+              "T": 479.53
+            },
+            {
+              "src": "media/plate-8.png",
+              "alt": "Node 50 · Bottom boundary transition · Δx = 2Δy",
+              "title": "Bottom boundary transition",
+              "desc": "Only the left half of the bottom face is exposed. Its convection term is half that of a fully exposed bottom edge.",
+              "start": 50,
+              "end": 50,
+              "n": 50,
+              "links": [
+                [
+                  49,
+                  1
+                ],
+                [
+                  51,
+                  1
+                ],
+                [
+                  26,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 4,
+              "T": 480.33
+            },
+            {
+              "src": "media/plate-9-dy.png",
+              "alt": "Node 58 · Insulated bottom edge · Δx = 2Δy",
+              "title": "Insulated bottom edge",
+              "desc": "No heat crosses the bottom face. Only the neighbor above contributes to vertical conduction.",
+              "start": 51,
+              "end": 71,
+              "n": 58,
+              "links": [
+                [
+                  57,
+                  1
+                ],
+                [
+                  59,
+                  1
+                ],
+                [
+                  34,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 486.55
+            },
+            {
+              "src": "media/plate-10.png",
+              "alt": "Node 72 · Lower right corner · Δx = 2Δy",
+              "title": "Lower right corner",
+              "desc": "Both outside faces are insulated. Internally generated heat can leave only through the north and west faces.",
+              "start": 72,
+              "end": 72,
+              "n": 72,
+              "links": [
+                [
+                  71,
+                  2
+                ],
+                [
+                  48,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 490.54
+            },
+            {
+              "src": "media/nodes-spacing-air.png",
+              "alt": "Ten color-coded node types with arrows showing convection on the exposed edges. Δx = 2Δy.",
+              "hideCaption": true,
+              "nodeKey": true
+            }
+          ],
+          "nodeDeck": true,
+          "video": "",
+          "code": "",
+          "filename": "",
+          "part": 31
+        },
+        {
+          "heading": "Steady-state energy balance and nodal equations",
+          "body": "At steady state, the plate stores no additional energy. All heat generated in the aluminum leaves through the exposed surfaces.",
           "images": [],
           "video": "",
           "filename": "",
-          "code": ""
+          "code": "",
+          "steadyPanel": true,
+          "part": 5
         },
         {
-          "heading": "Solving for steady state",
-          "body": "We built the coefficient matrix from its nonzero diagonals, solved for the nodal temperatures in MATLAB, and reshaped the result into a 3 × 24 array for a contour plot. The Biot number in the boundary equations relates convection at the surface to conduction through the material.",
+          "heading": "Solving 72 equations in MATLAB",
+          "body": "Each row of A represents one energy balance. Its main diagonal holds the coefficient of the node itself. The diagonals one position away connect left and right neighbors. Those 24 positions away connect the rows above and below.",
           "images": [],
           "video": "",
-          "filename": "hot-plate.m",
-          "code": "clc % clears command window\nclear % clears workspace\nclose all; % closes all active figures\n% Constants\nk = 238; % W/(m*K)\nh = 10.45; % W/(m^2*K)\nqgen = 10000; % W/m^3\nT_inf = 298.15; % K\nT_inital = 298.15; % K\ndx = 0.0127; % m\nW = 1; % width is 1m\n% Define Biot number\nBi = h*dx/k;\n% Define constants to make matrix A cleaner and minimize chances of errors\na = (-2-2*Bi); %diag node 1\nb = (-2-Bi); %diag nodes 2-25\nc = (-2-Bi); %diag node 49\nd = (-2-0.5*Bi); %diag node 50\ne = Bi*T_inf; %all RHS terms are made of scaled e and f constants, see below\nf = (qgen*(dx*dx)/k); %note this is the version with k, not 2k, in denom.\nrhs_a = -2*e - 0.5*f; %Right hand side, node 1\nrhs_b = -e - 0.5*f; %RHS nodes 2-25\nrhs_c = -f; %RHS nodes 26-48, 51-71\nrhs_d = -e - 0.5*f; %RHS node 49\nrhs_e = -0.5*e - 0.5*f; %RHS node 50\nrhs_f = -0.5*f; %RHS node 72\n% Build row vectors that correspond to the non-zero diagonals of A.\nmaindiag = [a b*ones(1,24) -4*ones(1,23) c d -4*ones(1,21) -2];\ndiag1 = [1 0.5*ones(1,22) 0 0.5 ones(1,22) 0 1 0.5 ones(1,21)];\ndiagminus1 = [0.5*ones(1,22) 1 0 ones(1,22) 2 0 0.5 ones(1,22)];\ndiagplus24 = [ones(1,24) 0.5 ones(1,23)];\ndiagminus24 = [ones(1,26) 2*ones(1,21) 1];\n% Build the matrix A using DIAG\nA = diag(maindiag) + diag(diag1,1) + diag(diagminus1,-1)...\n   + diag(diagplus24,24) + diag(diagminus24,-24);\n%writematrix(A, 'testdata.xlsx'); %gives excel file of what matrix you\n%built in A\n% Build the RHS vector C (contains info about convection and heat\n% generation)\nC = [rhs_a rhs_b*ones(1,24) rhs_c*ones(1,24) rhs_d rhs_e rhs_c*ones(1,21)]';\n% Solve the system using MLDIVIDE\nT = A \\ C\nTplot = zeros(3,24);\nTplot(1,:) = T(1:24); %row 1 is nodes 1-24\nTplot(2,:) = T(25:48); %row 2, nodes 25-48\nTplot(3,:) = T(49:72); %row 3, nodes 49-72\nX = 1:24; % mm\nY = 1:3; % mm\nfigure(1)\ncontourf(X,Y,Tplot)\n%set(gca,'YDir','reverse')\naxis equal\nxlabel('x (mm)')\nylabel('y (mm)')\nc = colorbar;\nc.Label.String = 'Temperature (K)'\n"
+          "code": "clc\nclear\nclose all\n\n%% Constants\n\nk = 238;           % W/(m*K)\nh = 10.45;         % W/(m^2*K)\nqgen = 206202;     % W/m^3\nT_inf = 298.15;    % K\ndx = 0.0254;       % Horizontal spacing (m)\ndy = 0.0127;       % Vertical spacing (m)\nW = 1;             % Depth into the page (m)\n\n%% Define coefficients and Biot numbers\n\nu = dy/dx;\nv = dx/dy;\n\nBx = h*dx/k;\nBy = h*dy/k;\n\nG = qgen*dx*dy/k;\n\n%% Define main diagonal of A\n\nmaindiag = zeros(72,1);\n\nmaindiag(1)     = -(u+v+Bx+By)/2;\nmaindiag(2:23)  = -(u+v+Bx);\nmaindiag(24)    = -(u+v+Bx)/2;\nmaindiag(25)    = -(u+v+By);\nmaindiag(26:47) = -2*(u+v);\nmaindiag(48)    = -(u+v);\nmaindiag(49)    = -(u+v+Bx+By)/2;\nmaindiag(50)    = -(u+v+Bx/2);\nmaindiag(51:71) = -(u+v);\nmaindiag(72)    = -(u+v)/2;\n\n%% Define horizontal diagonals\n\ndiag1 = [(u/2)*ones(1,23) 0 u*ones(1,23) ...\n         0 (u/2)*ones(1,23)];\n\ndiagminus1 = diag1;\n\n%% Define vertical diagonals\n\nvertical = [v/2 v*ones(1,22) v/2];\n\ndiagplus24 = [vertical vertical];\n\ndiagminus24 = diagplus24;\n\n%% Build the matrix A using DIAG\n\nA = diag(maindiag) + diag(diag1,1) ...\n    + diag(diagminus1,-1) ...\n    + diag(diagplus24,24) ...\n    + diag(diagminus24,-24);\n\n%% Build the RHS vector C\n\nC = zeros(72,1);\n\nC(1)     = -(Bx+By)*T_inf/2 - G/4;\nC(2:23)  = -Bx*T_inf - G/2;\nC(24)    = -Bx*T_inf/2 - G/4;\nC(25)    = -By*T_inf - G/2;\nC(26:47) = -G;\nC(48)    = -G/2;\nC(49)    = -(Bx+By)*T_inf/2 - G/4;\nC(50)    = -Bx*T_inf/2 - G/2;\nC(51:71) = -G/2;\nC(72)    = -G/4;\n\n%% Solve the system using MLDIVIDE\n\nT = A \\ C;\n\n%% Organize temperatures for contour plot\n\nTplot = zeros(3,24);\n\nTplot(1,:) = T(49:72).';   % Bottom row\nTplot(2,:) = T(25:48).';   % Middle row\nTplot(3,:) = T(1:24).';    % Top row\n\nX = linspace(0,23*dx*1000,24); % mm\nY = linspace(0,2*dy*1000,3);   % mm\n\n%% Create contour plot\n\nfigure(1)\n\ncontourf(X,Y,Tplot,20)\n\naxis equal tight\n\nxlabel('X-Axis Distance (mm)')\nylabel('Y-Axis Distance (mm)')\n\ncb = colorbar('southoutside');\ncb.Label.String = 'Temperature (K)';\n\ntitle('Hot Plate 2-D Steady-State Contour Plot')\n\n%% Conservation of energy\n\ntheta = T - T_inf;\n\n% Heat loss through top surface\nQtop = h*W*dx*(theta(1)/2 + sum(theta(2:23)) ...\n       + theta(24)/2);\n\n% Heat loss through left surface\nQleft = h*W*dy*(theta(1)/2 + theta(25) ...\n        + theta(49)/2);\n\n% Heat loss through exposed bottom surface\nQbottom = h*W*dx*(theta(49) + theta(50))/2;\n\n% Total heat generated\nQgenerated = qgen*(23*dx)*(2*dy)*W;\n\n% Total heat dissipated\nQout = Qtop + Qleft + Qbottom;\n\n%% Display results\n\nfprintf('Minimum temperature = %.4f K\\n',min(T))\n\nfprintf('Maximum temperature = %.4f K\\n',max(T))\n\nfprintf('Heat generated = %.4f W\\n',Qgenerated)\n\nfprintf('Heat lost = %.4f W\\n',Qout)\n\nfprintf('Energy balance error = %.3e W\\n', ...\n        abs(Qgenerated-Qout))\n",
+          "filename": "HotPlate_SteadyState.m",
+          "part": 6
         },
         {
-          "heading": "Following the warm-up",
-          "body": "The transient model tracks temperature as a function of time. Viewing successive temperature fields shows how heat spreads across the plate before it approaches the steady-state distribution.",
-          "images": [],
+          "heading": "Where the plate gets hottest",
+          "body": "The upper-left corner loses heat through two exposed faces. The lower-right corner touches two insulated faces, so heat there must travel through the aluminum before it can escape.",
+          "images": [
+            {
+              "src": "media/steady-matlab.webp",
+              "alt": "Hot plate steady-state temperature distribution in kelvin",
+              "hideCaption": true
+            }
+          ],
           "video": "",
+          "code": "",
           "filename": "",
-          "code": ""
+          "part": 7
+        },
+        {
+          "heading": "Transient energy balance and nodal equations",
+          "body": "During warm-up, the plate generates heat faster than it releases heat to the air. The difference increases the thermal energy stored in the aluminum.",
+          "images": [
+            {
+              "src": "media/plate-1.png",
+              "alt": "Node 1 · Upper left corner · Δx = 2Δy",
+              "title": "Upper left corner",
+              "desc": "Both exposed edges lose heat to air. The corner contains one quarter of a full cell.",
+              "start": 1,
+              "end": 1,
+              "n": 1,
+              "links": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  25,
+                  8
+                ]
+              ],
+              "bx": 2,
+              "by": 8,
+              "T": 479.5,
+              "limit": 0.6582732971060902,
+              "finalK": 729.9430821393131
+            },
+            {
+              "src": "media/plate-2.png",
+              "alt": "Node 4 · Top edge · Δx = 2Δy",
+              "title": "Top edge",
+              "desc": "Air cools the top face. The half-height cell doubles the weight of the neighbor below.",
+              "start": 2,
+              "end": 23,
+              "n": 4,
+              "links": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  28,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 8,
+              "T": 481.98,
+              "limit": 0.6584200597706473,
+              "finalK": 732.2914911769991
+            },
+            {
+              "src": "media/plate-3.png",
+              "alt": "Node 24 · Upper right corner · Δx = 2Δy",
+              "title": "Upper right corner",
+              "desc": "Only the top face loses heat to air. The right face is insulated.",
+              "start": 24,
+              "end": 24,
+              "n": 24,
+              "links": [
+                [
+                  23,
+                  2
+                ],
+                [
+                  48,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 8,
+              "T": 490.28,
+              "limit": 0.6584200597706473,
+              "finalK": 740.1571659639293
+            },
+            {
+              "src": "media/plate-4.png",
+              "alt": "Node 25 · Left edge · Δx = 2Δy",
+              "title": "Left edge",
+              "desc": "The left face loses heat to air. The half-width cell doubles the weight of the eastern neighbor.",
+              "start": 25,
+              "end": 25,
+              "n": 25,
+              "links": [
+                [
+                  26,
+                  2
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  49,
+                  4
+                ]
+              ],
+              "bx": 2,
+              "by": 0,
+              "T": 479.64,
+              "limit": 0.658566887891552,
+              "finalK": 730.0722950970932
+            },
+            {
+              "src": "media/plate-5.png",
+              "alt": "Node 26 · Interior · Δx = 2Δy",
+              "title": "Interior",
+              "desc": "All four neighbors conduct heat. Halving the vertical spacing gives each vertical neighbor four times the horizontal weight.",
+              "start": 26,
+              "end": 47,
+              "n": 26,
+              "links": [
+                [
+                  25,
+                  1
+                ],
+                [
+                  27,
+                  1
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  50,
+                  4
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 480.36,
+              "limit": 0.6587137815126051,
+              "finalK": 730.7564180573293
+            },
+            {
+              "src": "media/plate-6-dy.png",
+              "alt": "Node 48 · Right edge · Δx = 2Δy",
+              "title": "Right edge",
+              "desc": "The insulated right face carries no heat. The western neighbor supplies the only horizontal conduction term.",
+              "start": 48,
+              "end": 48,
+              "n": 48,
+              "links": [
+                [
+                  47,
+                  2
+                ],
+                [
+                  24,
+                  4
+                ],
+                [
+                  72,
+                  4
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 490.48,
+              "limit": 0.6587137815126051,
+              "finalK": 740.3420191213646
+            },
+            {
+              "src": "media/plate-7.png",
+              "alt": "Node 49 · Lower left corner · Δx = 2Δy",
+              "title": "Lower left corner",
+              "desc": "Both the left and bottom faces exchange heat with air. Heat also flows through the north and east faces.",
+              "start": 49,
+              "end": 49,
+              "n": 49,
+              "links": [
+                [
+                  50,
+                  2
+                ],
+                [
+                  25,
+                  8
+                ]
+              ],
+              "bx": 2,
+              "by": 8,
+              "T": 479.53,
+              "limit": 0.6582732971060902,
+              "finalK": 729.9674302279225
+            },
+            {
+              "src": "media/plate-8.png",
+              "alt": "Node 50 · Bottom boundary transition · Δx = 2Δy",
+              "title": "Bottom boundary transition",
+              "desc": "Only the left half of the bottom face is exposed. Its convection term is half that of a fully exposed bottom edge.",
+              "start": 50,
+              "end": 50,
+              "n": 50,
+              "links": [
+                [
+                  49,
+                  1
+                ],
+                [
+                  51,
+                  1
+                ],
+                [
+                  26,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 4,
+              "T": 480.33,
+              "limit": 0.658566887891552,
+              "finalK": 730.7269883615942
+            },
+            {
+              "src": "media/plate-9-dy.png",
+              "alt": "Node 58 · Insulated bottom edge · Δx = 2Δy",
+              "title": "Insulated bottom edge",
+              "desc": "No heat crosses the bottom face. Only the neighbor above contributes to vertical conduction.",
+              "start": 51,
+              "end": 71,
+              "n": 58,
+              "links": [
+                [
+                  57,
+                  1
+                ],
+                [
+                  59,
+                  1
+                ],
+                [
+                  34,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 486.55,
+              "limit": 0.6587137815126051,
+              "finalK": 736.6234417836804
+            },
+            {
+              "src": "media/plate-10.png",
+              "alt": "Node 72 · Lower right corner · Δx = 2Δy",
+              "title": "Lower right corner",
+              "desc": "Both outside faces are insulated. Internally generated heat can leave only through the north and west faces.",
+              "start": 72,
+              "end": 72,
+              "n": 72,
+              "links": [
+                [
+                  71,
+                  2
+                ],
+                [
+                  48,
+                  8
+                ]
+              ],
+              "bx": 0,
+              "by": 0,
+              "T": 490.54,
+              "limit": 0.6587137815126051,
+              "finalK": 740.4036360737178
+            }
+          ],
+          "nodeDeck": true,
+          "video": "",
+          "code": "",
+          "filename": "",
+          "transient": true,
+          "part": 8
+        },
+        {
+          "heading": "Tracking the temperature in MATLAB",
+          "body": "We compared each node with its own steady-state temperature. For each node, we divided the remaining temperature difference by its full predicted rise, then averaged the absolute values across all 72 nodes.",
+          "images": [],
+          "video": "",
+          "code": "clc\nclear\nclose all\n\n%% Constants\nk = 238;               % W/(m*K)\nh = 10.45;             % W/(m^2*K)\nqgen = 206202;         % W/m^3\nT_inf = 298.15;        % K\nT_initial = 298.15;    % K\nrho = 2700;            % kg/m^3\ncp = 900;              % J/(kg*K)\nW = 1;                 % Depth into the page (m)\nL = 0.5842;            % Plate width (m)\nH = 0.0254;            % Plate height (m)\n\ndx = L/23;             % Horizontal spacing (m)\ndy = H/2;              % Vertical spacing (m)\n\n% Thermal diffusivity\nalpha = k/(rho*cp);\n\n% Biot numbers\nBx = h*dx/k;\nBy = h*dy/k;\n\n%% Stability criterion\n\nr = 2*alpha*(1/dx^2 + 1/dy^2);\nrx = 2*h/(rho*cp*dx);\nry = 2*h/(rho*cp*dy);\n\ndeltat_1 = 1/(r+rx+ry);    % Node 1\ndeltat_2 = 1/(r+ry);       % Nodes 2-23\ndeltat_3 = 1/(r+ry);       % Node 24\ndeltat_4 = 1/(r+rx);       % Node 25\ndeltat_5 = 1/r;            % Nodes 26-47\ndeltat_6 = 1/r;            % Node 48\ndeltat_7 = 1/(r+rx+ry);    % Node 49\ndeltat_8 = 1/(r+ry/2);     % Node 50\ndeltat_9 = 1/r;            % Nodes 51-71\ndeltat_10 = 1/r;           % Node 72\n\n% Select the smallest allowable time step\ndeltat = min([deltat_1 deltat_2 deltat_3 deltat_4 ...\n    deltat_5 deltat_6 deltat_7 deltat_8 deltat_9 deltat_10]);\n\n%% Fourier numbers\n\nFx = alpha*deltat/dx^2;\nFy = alpha*deltat/dy^2;\n\n%% Define coefficients\n\nUx = 2*Bx*Fx;\nUy = 2*By*Fy;\n\n% Heat generation term\nS = qgen*deltat/(rho*cp);\n\n% Coefficients multiplying T_inf\nbeta = zeros(72,1);\n\nbeta(1) = Ux + Uy;         % Node 1\nbeta(2:23) = Uy;           % Nodes 2-23\nbeta(24) = Uy;             % Node 24\nbeta(25) = Ux;             % Node 25\nbeta(26:47) = 0;           % Nodes 26-47\nbeta(48) = 0;              % Node 48\nbeta(49) = Ux + Uy;        % Node 49\nbeta(50) = Uy/2;           % Node 50\nbeta(51:71) = 0;           % Nodes 51-71\nbeta(72) = 0;              % Node 72\n\n%% Build the diagonals of the matrix\n\n% Main diagonal\nmaindiag = 1 - 2*Fx - 2*Fy - beta;\n\n% Remove small numerical roundoff errors\nmaindiag(abs(maindiag) < 1e-15) = 0;\n\n% Positive 1 diagonal (East neighbors)\ndiagplus1 = Fx*ones(1,71);\n\ndiagplus1([1 25 49]) = 2*Fx;\ndiagplus1([24 48]) = 0;\n\n% Negative 1 diagonal (West neighbors)\ndiagminus1 = Fx*ones(1,71);\n\ndiagminus1([23 47 71]) = 2*Fx;\ndiagminus1([24 48]) = 0;\n\n% Positive 24 diagonal (South neighbors)\ndiagplus24 = [2*Fy*ones(1,24) Fy*ones(1,24)];\n\n% Negative 24 diagonal (North neighbors)\ndiagminus24 = [Fy*ones(1,24) 2*Fy*ones(1,24)];\n\n%% Build the matrix using DIAG\n\nP = diag(maindiag) + diag(diagplus1,1) ...\n    + diag(diagminus1,-1) ...\n    + diag(diagplus24,24) ...\n    + diag(diagminus24,-24);\n\n% Constant terms from convection and heat generation\nC = beta*T_inf + S;\n\n% Combine the matrix and constant terms\nA = [P C];\n\n%% Calculate steady-state temperatures\n\n% At steady state, Tss = P*Tss + C\n\nTss = (eye(72) - P) \\ C;\n\n%% Define control volumes for energy balance\n\n% Full control volumes\nV = dx*dy*W*ones(72,1);\n\n% Quarter control volumes\nV([1 24 49 72]) = 0.25*dx*dy*W;\n\n% Half control volumes\nV([2:23 25 48 50:71]) = 0.5*dx*dy*W;\n\n%% Define exposed lengths for convection\n\nLexp = zeros(72,1);\n\nLexp(1) = dx/2 + dy/2;\nLexp(2:23) = dx;\nLexp(24) = dx/2;\nLexp(25) = dy;\nLexp(49) = dx/2 + dy/2;\nLexp(50) = dx/2;\n\n%% Steady-state energy balance\n\nQin = 0;\n\nQgen = qgen*L*H*W;\n\nQout_ss = h*W*sum(Lexp.*(Tss - T_inf));\n\nSS_error = abs(Qin + Qgen - Qout_ss);\n\n%% Initial temperature distribution\n\nT = T_initial*ones(72,1);\n\nT_history = T;\n\nstep = 0;\nmeanerr = 1;\nmaxResidual = 0;\n\n%% March forward in time\n\nwhile meanerr >= 0.05\n\n    % Store previous temperatures\n    Told = T;\n\n    previousError = meanerr;\n\n    % Advance to the next time step\n    T = A*[Told; 1];\n\n    % Update step counter\n    step = step + 1;\n\n    % Store temperatures at every time step\n    T_history(:,step+1) = T;\n\n    % Calculate normalized error\n    err = abs((Tss - T)./(Tss - T_initial));\n\n    % Calculate average error across all 72 nodes\n    meanerr = mean(err);\n\n    %% Transient energy balance\n\n    % Heat lost through convection\n    Qout = h*W*sum(Lexp.*(Told - T_inf));\n\n    % Rate of thermal energy storage\n    dEst_dt = rho*cp*sum(V.*(T - Told))/deltat;\n\n    % Energy balance error\n    residual = Qin + Qgen - Qout - dEst_dt;\n\n    maxResidual = max(maxResidual,abs(residual));\n\nend\n\n%% Final temperatures and time\n\nTfinal = T;\n\nTprev = Told;\n\ntime = (0:step)*deltat;\n\ntotal_time = step*deltat;\n\n%% Display results\n\ndisp('----- TRANSIENT RESULTS -----')\n\nfprintf('Time step = %.10f s\\n',deltat)\n\nfprintf('Fourier number x = %.10f\\n',Fx)\nfprintf('Fourier number y = %.10f\\n',Fy)\n\nfprintf('Biot number x = %.10f\\n',Bx)\nfprintf('Biot number y = %.10f\\n',By)\n\nfprintf('Number of iterations = %d\\n',step)\n\nfprintf('Total time = %.4f seconds\\n',total_time)\nfprintf('Total time = %.4f hours\\n',total_time/3600)\n\nfprintf('Previous average error = %.6f%%\\n',100*previousError)\nfprintf('Final average error = %.6f%%\\n',100*meanerr)\n\nfprintf('Minimum transient temperature = %.4f K\\n',min(Tfinal))\nfprintf('Maximum transient temperature = %.4f K\\n',max(Tfinal))\n\nfprintf('Minimum steady-state temperature = %.4f K\\n',min(Tss))\nfprintf('Maximum steady-state temperature = %.4f K\\n',max(Tss))\n\n%% Display steady-state energy balance\n\ndisp('----- STEADY-STATE ENERGY BALANCE -----')\n\nfprintf('Heat input = %.6f W\\n',Qin)\nfprintf('Heat generation = %.6f W\\n',Qgen)\nfprintf('Heat loss = %.6f W\\n',Qout_ss)\nfprintf('Energy balance error = %.6e W\\n',SS_error)\n\n%% Display transient energy balance\n\ndisp('----- TRANSIENT ENERGY BALANCE -----')\n\nfprintf('Heat input = %.6f W\\n',Qin)\nfprintf('Heat generation = %.6f W\\n',Qgen)\nfprintf('Heat loss = %.6f W\\n',Qout)\nfprintf('Energy storage rate = %.6f W\\n',dEst_dt)\nfprintf('Qgen - Qout = %.6f W\\n',Qgen-Qout)\nfprintf('Energy balance error = %.6e W\\n',abs(residual))\nfprintf('Maximum energy balance error = %.6e W\\n',maxResidual)\n\n%% Animated contour plot\n\nX = linspace(0,584.2,24);   % mm\nY = linspace(0,25.4,3);     % mm\n\n% Display 301 frames from initial to final temperature\nframes = round(linspace(1,step+1,301));\n\n% Change to true to save the animation as an MP4\nsaveVideo = false;\n\nfigure(1)\n\nset(gcf,'Color','w','Position',[60 100 1100 340])\nset(gcf,'Resize','off')\n\nax = axes;\n\nhold(ax,'on')\n\ncolormap(ax,parula(256))\n\nclim(ax,[T_initial max(Tss)])\n\ncb = colorbar(ax,'southoutside');\ncb.Label.String = 'Temperature (K)';\n\ncb.Position = [0.20 0.18 0.60 0.045];\nax.Position = [0.09 0.49 0.85 0.31];\n\naxis(ax,'equal')\n\nxlim(ax,[0 584.2])\nylim(ax,[0 25.4])\n\nset(ax,'YDir','normal')\n\nset(ax,'YTick',[0 25.4])\nset(ax,'XTick',[0 100 200 300 400 500 584.2])\n\nxlabel(ax,'X-Axis Distance (mm)')\nylabel(ax,'Y-Axis Distance (mm)')\n\nbox(ax,'on')\n\n\n\n%% Animate temperature distribution\n\nfor j = frames\n\n    Tframe = T_history(:,j);\n\n    Tplot = zeros(3,24);\n\n    Tplot(1,:) = Tframe(49:72).';   % Bottom row\n    Tplot(2,:) = Tframe(25:48).';   % Middle row\n    Tplot(3,:) = Tframe(1:24).';    % Top row\n\n    cla(ax)\n\n    if j == 1\n\n        % Initial uniform temperature\n        imagesc(ax,[0 584.2],[0 25.4],Tplot)\n\n    else\n\n        levels = linspace(min(Tframe)-1e-8, ...\n            max(Tframe)+1e-8,41);\n\n        contourf(ax,X,Y,Tplot,levels,'LineColor','none')\n\n    end\n\n    set(ax,'YDir','normal')\n\n    title(ax,sprintf(['Hot Plate Transient Temperature Distribution' ...\n        '     |     Time = %.2f s'],time(j)))\n\n    drawnow\n\n    \n\nend\n",
+          "filename": "HotPlate_Transient.m",
+          "part": 10
+        },
+        {
+          "heading": "How long does warm-up take?",
+          "body": "Starting at 25 °C, we used the forward Euler method to update each node every 0.658 seconds. After 24,767 steps (4 hours and 32 minutes), the average fraction of the temperature rise still remaining fell below 5% for the first time.",
+          "images": [],
+          "video": "media/transient_response.mp4",
+          "code": "",
+          "filename": "",
+          "part": 11
+        },
+        {
+          "heading": "What the model tells us",
+          "body": "The model predicts an 11.04 °C difference across the plate even after temperatures stabilize. The insulated corner stays hottest, so a sensor near the exposed corner would underestimate the peak temperature.\n\nThe energy check confirms that the numerical model accounts for the generated heat. Testing a real plate would also require checking our assumptions of constant material properties, uniform heat generation and negligible radiation, especially at these high temperatures.",
+          "images": [],
+          "video": "",
+          "code": "",
+          "filename": "",
+          "part": 12
         }
       ],
       "report": "",
-      "reportLabel": "Project report",
-      "status": ""
+      "reportLabel": "",
+      "status": "03/2026-5/2026",
+      "heatRevision": 17
     },
     {
       "id": "gear-design",

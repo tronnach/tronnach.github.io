@@ -4,96 +4,509 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2D Heat Conduction | Daniel Ronnachatchai</title>
-<meta name="description" content="Our team modeled how temperature varies across a hot plate during warm-up and at steady state.">
+<meta name="description" content="How evenly does a hot plate heat up, and how long does it take? We will be using MATLAB and the Finite Difference Method to answer these questions.">
 <meta name="theme-color" content="#18191b">
 <link rel="preload" href="./Montserrat_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="./style.css?v=flat1">
+<link rel="stylesheet" href="./style.css?v=47">
 </head>
 <body data-page="heat-conduction" data-root="./">
 <div id="app"><a class="skip" href="#main">Skip to content</a><header class="header ">
  <div class="container nav-inner">
  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-links"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
  <nav id="main-links" aria-label="Main navigation"><a href="./index.html" data-page="home" class="nav-link" >Home</a><div class="project-nav"><div class="project-choice"><a href="./projects.html" data-page="projects" class="nav-link" aria-current="true">Projects</a><button type="button" class="project-trigger" aria-label="Toggle project list" aria-expanded="false" aria-controls="project-links"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="project-dropdown" id="project-links" hidden><a href="./projects.html" data-page="projects" class="dropdown-all" >All Projects</a><a href="./heat-conduction.html" data-page="heat-conduction" class="dropdown-link" aria-current="page">2D Heat Conduction</a><a href="./truss-analysis.html" data-page="truss-analysis" class="dropdown-link" >2D Truss Analysis</a><a href="./radar-tracking.html" data-page="radar-tracking" class="dropdown-link" >Arduino Radar &amp; Object Tracking</a><a href="./thermal-interfaces.html" data-page="thermal-interfaces" class="dropdown-link" >BAE Systems Thermal Testing Apparatus</a><a href="./fiber-alignment.html" data-page="fiber-alignment" class="dropdown-link" >Fiber Alignment in SLA 3D Printing</a><span class="pending-project">Gear Design <small>(In progress)</small></span><a href="./cart-control.html" data-page="cart-control" class="dropdown-link" >Heavy-Load Cart Control</a><a href="./integrated-robotics.html" data-page="integrated-robotics" class="dropdown-link" >Integrated Robotics Control</a><a href="./foam-recycling.html" data-page="foam-recycling" class="dropdown-link" >Mechanical Recycling of PU Foam</a><a href="./vehicle-impact.html" data-page="vehicle-impact" class="dropdown-link" >Vehicle Crash Analysis</a></div></div><a href="./resume.html" data-page="resume" class="nav-link" >Resume</a><a href="./about.html" data-page="about" class="nav-link" >About Me</a><button class="nav-contact" data-contact><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</button></nav></div></header><main id="main"><div class="container detail"><a href="./projects.html" data-page="projects" class="text-link" ><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All projects</a>
-  <section class="detail-intro "><div class="detail-info"><p class="category">Heat transfer</p><h1>2D Heat Conduction</h1><p class="intro">Our team modeled how temperature varies across a hot plate during warm-up and at steady state.</p><div class="meta"><p>Team project · Heat transfer</p><p>MATLAB, finite differences</p></div></div>
-  <figure class="main-picture crop-nodes"><button type="button" class="zoom" data-zoom="0" aria-label="Enlarge image — The 72-node hot plate grid grouped by boundary condition."><img src="./nodes.png" alt="The 72-node hot plate grid grouped by boundary condition." loading="eager"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></figure></section>
-  <div class="story"><section class="story-block">
- <div class=""><div class="story-text"><h2>Nine types of nodes</h2><p>The plate has 72 nodes, but many share the same neighbors and boundary conditions. We grouped them into nine types and wrote one energy balance for each. That made it easier to check the corner, edge, interior, and insulated-boundary equations.</p></div></div>
- 
- 
- 
- </section><section class="story-block">
- <div class=""><div class="story-text"><h2>Solving for steady state</h2><p>We built the coefficient matrix from its nonzero diagonals, solved for the nodal temperatures in MATLAB, and reshaped the result into a 3 × 24 array for a contour plot. The Biot number in the boundary equations relates convection at the surface to conduction through the material.</p></div></div>
- 
- 
- 
- <details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>hot-plate.m</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>hot-plate.m</span><button class="copy" data-code="0"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="0">Download</button></div><pre tabindex="0"><code><span class="token-keyword">clc</span> <span class="token-comment">% clears command window</span>
-<span class="token-keyword">clear</span> <span class="token-comment">% clears workspace</span>
-<span class="token-keyword">close</span> all; <span class="token-comment">% closes all active figures</span>
-<span class="token-comment">% Constants</span>
-k = <span class="token-number">238</span>; <span class="token-comment">% W/(m*K)</span>
-h = <span class="token-number">10.45</span>; <span class="token-comment">% W/(m^2*K)</span>
-qgen = <span class="token-number">10000</span>; <span class="token-comment">% W/m^3</span>
-T_inf = <span class="token-number">298.15</span>; <span class="token-comment">% K</span>
-T_inital = <span class="token-number">298.15</span>; <span class="token-comment">% K</span>
-dx = <span class="token-number">0.0127</span>; <span class="token-comment">% m</span>
-W = <span class="token-number">1</span>; <span class="token-comment">% width is 1m</span>
-<span class="token-comment">% Define Biot number</span>
-Bi = h*dx/k;
-<span class="token-comment">% Define constants to make matrix A cleaner and minimize chances of errors</span>
-a = (-<span class="token-number">2</span>-<span class="token-number">2</span>*Bi); <span class="token-comment">%diag node 1</span>
-b = (-<span class="token-number">2</span>-Bi); <span class="token-comment">%diag nodes 2-25</span>
-c = (-<span class="token-number">2</span>-Bi); <span class="token-comment">%diag node 49</span>
-d = (-<span class="token-number">2</span>-<span class="token-number">0.5</span>*Bi); <span class="token-comment">%diag node 50</span>
-e = Bi*T_inf; <span class="token-comment">%all RHS terms are made of scaled e and f constants, see below</span>
-f = (qgen*(dx*dx)/k); <span class="token-comment">%note this is the version with k, not 2k, in denom.</span>
-rhs_a = -<span class="token-number">2</span>*e - <span class="token-number">0.5</span>*f; <span class="token-comment">%Right hand side, node 1</span>
-rhs_b = -e - <span class="token-number">0.5</span>*f; <span class="token-comment">%RHS nodes 2-25</span>
-rhs_c = -f; <span class="token-comment">%RHS nodes 26-48, 51-71</span>
-rhs_d = -e - <span class="token-number">0.5</span>*f; <span class="token-comment">%RHS node 49</span>
-rhs_e = -<span class="token-number">0.5</span>*e - <span class="token-number">0.5</span>*f; <span class="token-comment">%RHS node 50</span>
-rhs_f = -<span class="token-number">0.5</span>*f; <span class="token-comment">%RHS node 72</span>
-<span class="token-comment">% Build row vectors that correspond to the non-zero diagonals of A.</span>
-maindiag = [a b*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>) -<span class="token-number">4</span>*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">23</span>) c d -<span class="token-number">4</span>*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">21</span>) -<span class="token-number">2</span>];
-diag1 = [<span class="token-number">1</span> <span class="token-number">0.5</span>*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">22</span>) <span class="token-number">0</span> <span class="token-number">0.5</span> <span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">22</span>) <span class="token-number">0</span> <span class="token-number">1</span> <span class="token-number">0.5</span> <span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">21</span>)];
-diagminus1 = [<span class="token-number">0.5</span>*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">22</span>) <span class="token-number">1</span> <span class="token-number">0</span> <span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">22</span>) <span class="token-number">2</span> <span class="token-number">0</span> <span class="token-number">0.5</span> <span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">22</span>)];
-diagplus24 = [<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>) <span class="token-number">0.5</span> <span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">23</span>)];
-diagminus24 = [<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">26</span>) <span class="token-number">2</span>*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">21</span>) <span class="token-number">1</span>];
-<span class="token-comment">% Build the matrix A using DIAG</span>
-A = <span class="token-keyword">diag</span>(maindiag) + <span class="token-keyword">diag</span>(diag1,<span class="token-number">1</span>) + <span class="token-keyword">diag</span>(diagminus1,-<span class="token-number">1</span>)...
-   + <span class="token-keyword">diag</span>(diagplus24,<span class="token-number">24</span>) + <span class="token-keyword">diag</span>(diagminus24,-<span class="token-number">24</span>);
-<span class="token-comment">%writematrix(A, &#39;testdata.xlsx&#39;); %gives excel file of what matrix you</span>
-<span class="token-comment">%built in A</span>
-<span class="token-comment">% Build the RHS vector C (contains info about convection and heat</span>
-<span class="token-comment">% generation)</span>
-C = [rhs_a rhs_b*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>) rhs_c*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>) rhs_d rhs_e rhs_c*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">21</span>)]&#39;;
-<span class="token-comment">% Solve the system using MLDIVIDE</span>
-T = A \ C
+  <section class="detail-intro "><div class="detail-info"><p class="category">Heat transfer · 03/2026-5/2026</p><h1>2D Heat Conduction</h1><p class="intro">How evenly does a hot plate heat up, and how long does it take? We will be using MATLAB and the Finite Difference Method to answer these questions.</p><div class="meta"><p>MATLAB, Finite Difference Method</p></div></div>
+  <figure class="main-picture crop-nodes"><button type="button" class="zoom" data-zoom="0" aria-label="Enlarge image — Finite difference grid with a magnified control volume and four neighboring nodes."><img src="./finite-difference-grid.webp" alt="Finite difference grid with a magnified control volume and four neighboring nodes." loading="eager"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></figure></section>
+  <div class="story"><nav class="pw-nav" aria-label="Heat transfer sections"><a href="#plate-overview">Overview</a><a href="#plate-method">Numerical method</a><a href="#plate-steady">Steady state</a><a href="#plate-transient">Transient</a><a href="#plate-conclusion">Conclusion</a></nav><div class="pw"><section class="story-block" id="plate-overview"><div class="pw-kicker">Overview</div><h2>What happens when the plate heats up?</h2><div class=""><div><p>Our team modeled an electrically heated aluminum plate in MATLAB. Heat leaves some surfaces while insulation blocks others. Therefore a single average temperature of the plate is insufficient as it would hide the difference between the hottest and coolest points.</p></div></div><div class="pw-stats"><div><small>Part 1</small><b>Steady state</b><span>Where are the hottest and coolest points?</span></div><div><small>Part 2</small><b>Transient</b><span>How long does the plate take to warm up?</span></div></div></section><section class="story-block" ><div class="pw-kicker">Overview</div><h2>Where heat enters and leaves</h2><div class="pw-example"><div><p>We divided a 584.2 × 25.4 mm cross section into a grid of 24 columns and 3 rows. Heat was generated throughout the plate at 206,202 W/m³. The top, left edge and first 25.4 mm of the bottom lost heat to air at 25 °C. The remaining surfaces were insulated.</p></div><div class="figures solo "><figure class=""><button type="button" class="zoom" data-zoom="1" aria-label="Enlarge image — Hot Plate Geometry"><img src="./plate-geometry-air.png" alt="Hot Plate Geometry" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Hot Plate Geometry</figcaption></figure></div></div><div class="gridwrap" tabindex="0"><table><tr><th scope="col">Parameter</th><th scope="col">Symbol</th><th scope="col">Value</th></tr><tr><th scope="row">Length × height</th><td>L × H</td><td>584.2 × 25.4 mm</td></tr><tr><th scope="row">Depth modeled</th><td>W</td><td>1 m</td></tr><tr><th scope="row">Conductivity</th><td>k</td><td>238 W/(m·K)</td></tr><tr><th scope="row">Convection coefficient</th><td>h</td><td>10.45 W/(m²·K)</td></tr><tr><th scope="row">Heat generation</th><td>q̇</td><td>206,202 W/m³</td></tr><tr><th scope="row">Ambient temperature</th><td>T∞</td><td>298.15 K</td></tr><tr><th scope="row">Density</th><td>ρ</td><td>2,700 kg/m³</td></tr><tr><th scope="row">Specific heat</th><td>cₚ</td><td>900 J/(kg·K)</td></tr></table></div></section><section class="story-block" id="plate-method"><div class="pw-kicker">Numerical method</div><div class="story-text"><h2>Ten unique node types</h2><p>Nodes with the same neighbors and boundary conditions share one equation. Select a number to highlight its group and see a representative sketch. Try node 50, where only half of the bottom face is exposed to air.</p></div><div class="figures solo "><figure class=""><button type="button" class="zoom" data-zoom="2" aria-label="Enlarge image — Ten color-coded node types with arrows showing convection on the exposed edges. Δx = 2Δy."><img src="./nodes-spacing-air.png" alt="Ten color-coded node types with arrows showing convection on the exposed edges. Δx = 2Δy." loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></figure></div><div class="hp hp-map" tabindex="0" role="region" aria-label="Control volume sketches">
+   <div class="hp-bar"><b>Δx = 2Δy</b><span>Δx = 25.4 mm · Δy = 12.7 mm</span></div>
+   <div class="hp-scroll"><div class="hp-grid"><button data-group="0" aria-label="Node 1, region 1" aria-pressed="true">1</button><button data-group="1" aria-label="Node 2, region 2" aria-pressed="false">2</button><button data-group="1" aria-label="Node 3, region 2" aria-pressed="false">3</button><button data-group="1" aria-label="Node 4, region 2" aria-pressed="false">4</button><button data-group="1" aria-label="Node 5, region 2" aria-pressed="false">5</button><button data-group="1" aria-label="Node 6, region 2" aria-pressed="false">6</button><button data-group="1" aria-label="Node 7, region 2" aria-pressed="false">7</button><button data-group="1" aria-label="Node 8, region 2" aria-pressed="false">8</button><button data-group="1" aria-label="Node 9, region 2" aria-pressed="false">9</button><button data-group="1" aria-label="Node 10, region 2" aria-pressed="false">10</button><button data-group="1" aria-label="Node 11, region 2" aria-pressed="false">11</button><button data-group="1" aria-label="Node 12, region 2" aria-pressed="false">12</button><button data-group="1" aria-label="Node 13, region 2" aria-pressed="false">13</button><button data-group="1" aria-label="Node 14, region 2" aria-pressed="false">14</button><button data-group="1" aria-label="Node 15, region 2" aria-pressed="false">15</button><button data-group="1" aria-label="Node 16, region 2" aria-pressed="false">16</button><button data-group="1" aria-label="Node 17, region 2" aria-pressed="false">17</button><button data-group="1" aria-label="Node 18, region 2" aria-pressed="false">18</button><button data-group="1" aria-label="Node 19, region 2" aria-pressed="false">19</button><button data-group="1" aria-label="Node 20, region 2" aria-pressed="false">20</button><button data-group="1" aria-label="Node 21, region 2" aria-pressed="false">21</button><button data-group="1" aria-label="Node 22, region 2" aria-pressed="false">22</button><button data-group="1" aria-label="Node 23, region 2" aria-pressed="false">23</button><button data-group="2" aria-label="Node 24, region 3" aria-pressed="false">24</button><button data-group="3" aria-label="Node 25, region 4" aria-pressed="false">25</button><button data-group="4" aria-label="Node 26, region 5" aria-pressed="false">26</button><button data-group="4" aria-label="Node 27, region 5" aria-pressed="false">27</button><button data-group="4" aria-label="Node 28, region 5" aria-pressed="false">28</button><button data-group="4" aria-label="Node 29, region 5" aria-pressed="false">29</button><button data-group="4" aria-label="Node 30, region 5" aria-pressed="false">30</button><button data-group="4" aria-label="Node 31, region 5" aria-pressed="false">31</button><button data-group="4" aria-label="Node 32, region 5" aria-pressed="false">32</button><button data-group="4" aria-label="Node 33, region 5" aria-pressed="false">33</button><button data-group="4" aria-label="Node 34, region 5" aria-pressed="false">34</button><button data-group="4" aria-label="Node 35, region 5" aria-pressed="false">35</button><button data-group="4" aria-label="Node 36, region 5" aria-pressed="false">36</button><button data-group="4" aria-label="Node 37, region 5" aria-pressed="false">37</button><button data-group="4" aria-label="Node 38, region 5" aria-pressed="false">38</button><button data-group="4" aria-label="Node 39, region 5" aria-pressed="false">39</button><button data-group="4" aria-label="Node 40, region 5" aria-pressed="false">40</button><button data-group="4" aria-label="Node 41, region 5" aria-pressed="false">41</button><button data-group="4" aria-label="Node 42, region 5" aria-pressed="false">42</button><button data-group="4" aria-label="Node 43, region 5" aria-pressed="false">43</button><button data-group="4" aria-label="Node 44, region 5" aria-pressed="false">44</button><button data-group="4" aria-label="Node 45, region 5" aria-pressed="false">45</button><button data-group="4" aria-label="Node 46, region 5" aria-pressed="false">46</button><button data-group="4" aria-label="Node 47, region 5" aria-pressed="false">47</button><button data-group="5" aria-label="Node 48, region 6" aria-pressed="false">48</button><button data-group="6" aria-label="Node 49, region 7" aria-pressed="false">49</button><button data-group="7" aria-label="Node 50, region 8" aria-pressed="false">50</button><button data-group="8" aria-label="Node 51, region 9" aria-pressed="false">51</button><button data-group="8" aria-label="Node 52, region 9" aria-pressed="false">52</button><button data-group="8" aria-label="Node 53, region 9" aria-pressed="false">53</button><button data-group="8" aria-label="Node 54, region 9" aria-pressed="false">54</button><button data-group="8" aria-label="Node 55, region 9" aria-pressed="false">55</button><button data-group="8" aria-label="Node 56, region 9" aria-pressed="false">56</button><button data-group="8" aria-label="Node 57, region 9" aria-pressed="false">57</button><button data-group="8" aria-label="Node 58, region 9" aria-pressed="false">58</button><button data-group="8" aria-label="Node 59, region 9" aria-pressed="false">59</button><button data-group="8" aria-label="Node 60, region 9" aria-pressed="false">60</button><button data-group="8" aria-label="Node 61, region 9" aria-pressed="false">61</button><button data-group="8" aria-label="Node 62, region 9" aria-pressed="false">62</button><button data-group="8" aria-label="Node 63, region 9" aria-pressed="false">63</button><button data-group="8" aria-label="Node 64, region 9" aria-pressed="false">64</button><button data-group="8" aria-label="Node 65, region 9" aria-pressed="false">65</button><button data-group="8" aria-label="Node 66, region 9" aria-pressed="false">66</button><button data-group="8" aria-label="Node 67, region 9" aria-pressed="false">67</button><button data-group="8" aria-label="Node 68, region 9" aria-pressed="false">68</button><button data-group="8" aria-label="Node 69, region 9" aria-pressed="false">69</button><button data-group="8" aria-label="Node 70, region 9" aria-pressed="false">70</button><button data-group="8" aria-label="Node 71, region 9" aria-pressed="false">71</button><button data-group="9" aria-label="Node 72, region 10" aria-pressed="false">72</button></div></div><div aria-live="polite" class="hp-pages"><article class="hp-slide" ><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="3" aria-label="Enlarge image — Node 1 · Upper-left corner with convection on both edges"><img src="./plate-1.png" alt="Node 1 · Upper-left corner with convection on both edges" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 1 · Upper-left corner with convection on both edges</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="4" aria-label="Enlarge image — Nodes 2–23 · Top surface with convection"><img src="./plate-2.png" alt="Nodes 2–23 · Top surface with convection" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Nodes 2–23 · Top surface with convection</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="5" aria-label="Enlarge image — Node 24 · Upper-right corner with convection on top and insulation on the right"><img src="./plate-3.png" alt="Node 24 · Upper-right corner with convection on top and insulation on the right" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 24 · Upper-right corner with convection on top and insulation on the right</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="6" aria-label="Enlarge image — Node 25 · Left surface with convection"><img src="./plate-4.png" alt="Node 25 · Left surface with convection" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 25 · Left surface with convection</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="7" aria-label="Enlarge image — Nodes 26–47 · Interior nodes with conduction on all four sides"><img src="./plate-5.png" alt="Nodes 26–47 · Interior nodes with conduction on all four sides" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Nodes 26–47 · Interior nodes with conduction on all four sides</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="8" aria-label="Enlarge image — Node 48 · Insulated right surface"><img src="./plate-6-dy.png" alt="Node 48 · Insulated right surface" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 48 · Insulated right surface</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="9" aria-label="Enlarge image — Node 49 · Lower-left corner with convection on both edges"><img src="./plate-7.png" alt="Node 49 · Lower-left corner with convection on both edges" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 49 · Lower-left corner with convection on both edges</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="10" aria-label="Enlarge image — Node 50 · Bottom surface with convection on the left half and insulation on the right half"><img src="./plate-8.png" alt="Node 50 · Bottom surface with convection on the left half and insulation on the right half" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 50 · Bottom surface with convection on the left half and insulation on the right half</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="11" aria-label="Enlarge image — Nodes 51–71 · Insulated bottom surface"><img src="./plate-9-dy.png" alt="Nodes 51–71 · Insulated bottom surface" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Nodes 51–71 · Insulated bottom surface</figcaption></figure></article><article class="hp-slide" hidden><figure class="hp-sketch"><button type="button" class="zoom" data-zoom="12" aria-label="Enlarge image — Node 72 · Lower-right corner with insulation on both edges"><img src="./plate-10.png" alt="Node 72 · Lower-right corner with insulation on both edges" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption>Node 72 · Lower-right corner with insulation on both edges</figcaption></figure></article></div></div></section><section class="story-block" id="plate-steady"><div class="pw-kicker">Part I · Steady state</div><h2>Steady-state energy balance and nodal equations</h2><div class=""><div><p>At steady state, the plate stores no additional energy. All heat generated in the aluminum leaves through the exposed surfaces.</p></div></div><div class="hp-eq">Ė<sub>in</sub> − Ė<sub>out</sub> + Ė<sub>gen</sub> = 0</div><div class="hp-eq">Ė<sub>gen</sub> = q̇V<sub>plate</sub> = Q̇<sub>top</sub> + Q̇<sub>left</sub> + Q̇<sub>bottom, exposed</sub></div><p>At each node, we also account for conduction from neighboring cells. Taking heat flow into the cell as positive gives</p><div class="hp-eq">Q̇<sub>W</sub> + Q̇<sub>E</sub> + Q̇<sub>S</sub> + Q̇<sub>N</sub> + hA<sub>exp</sub>(T<sub>∞</sub> − T<sub>m,n</sub>) + q̇V<sub>m,n</sub> = 0</div><div class="plate-list"><details><summary>Heat transfer across the four faces</summary><p>The index m increases to the right and n increases upward. Each face conducts heat according to its shared area and the temperature difference between nodes.</p><div class="hp-eq">Q̇<sub>W</sub> = (kA<sub>W</sub>/Δx)(T<sub>m−1,n</sub> − T<sub>m,n</sub>)<br>Q̇<sub>E</sub> = (kA<sub>E</sub>/Δx)(T<sub>m+1,n</sub> − T<sub>m,n</sub>)<br>Q̇<sub>S</sub> = (kA<sub>S</sub>/Δy)(T<sub>m,n−1</sub> − T<sub>m,n</sub>)<br>Q̇<sub>N</sub> = (kA<sub>N</sub>/Δy)(T<sub>m,n+1</sub> − T<sub>m,n</sub>)</div><p>Each A is the area shared with the corresponding neighbor. At a boundary, omit the conduction term for the missing neighbor. An insulated face carries no heat. Only exposed surfaces contribute to A<sub>exp</sub>.</p></details><details><summary>MATLAB coefficients and grid spacing</summary><p>Δx = 25.4 mm and Δy = 12.7 mm. Dividing the net heat rate by kW, where W is the plate depth, gives the scaled balance R<sub>m,n</sub>.</p><div class="gridwrap" tabindex="0"><table><tr><th scope="col">Symbol</th><th scope="col">Definition</th><th scope="col">Meaning</th></tr><tr><th scope="row">u</th><td>Δy/Δx = 0.5</td><td>Horizontal conduction weight</td></tr><tr><th scope="row">v</th><td>Δx/Δy = 2</td><td>Vertical conduction weight</td></tr><tr><th scope="row">Bx</th><td>hΔx/k</td><td>Biot number based on Δx</td></tr><tr><th scope="row">By</th><td>hΔy/k</td><td>Biot number based on Δy</td></tr><tr><th scope="row">G</th><td>q̇ΔxΔy/k</td><td>Scaled generation in a full cell</td></tr></table></div><p>Half cells contribute G/2 and quarter cells contribute G/4.</p></details></div><h3>Nodal equations</h3><p>Each balance gives one row of A T = C. We group the unknown temperatures on the left and the known convection and generation terms on the right. Expand a node type to see the row and its MATLAB coefficients.</p><div class="plate-list"><details><summary><span>Node 1</span>Upper left corner</summary><p>Both exposed edges lose heat to air. The corner contains one quarter of a full cell.</p><div class="hp-eq">a<sub>2</sub>T<sub>2</sub> + a<sub>25</sub>T<sub>25</sub> − a<sub>1</sub>T<sub>1</sub> = c<sub>1</sub></div><div class="hp-eq">(u/2)T<sub>2</sub> + (v/2)T<sub>25</sub> − [(u + v + Bx + By)/2]T<sub>1</sub> = −((Bx + By)/2)T<sub>∞</sub> − G/4</div></details><details><summary><span>Nodes 2–23</span>Top edge</summary><p>Air cools the top face. The half-height cell doubles the weight of the neighbor below.</p><div class="hp-eq">a<sub>3</sub>T<sub>3</sub> + a<sub>5</sub>T<sub>5</sub> + a<sub>28</sub>T<sub>28</sub> − a<sub>4</sub>T<sub>4</sub> = c<sub>4</sub></div><div class="hp-eq">(u/2)T<sub>3</sub> + (u/2)T<sub>5</sub> + vT<sub>28</sub> − [u + v + Bx]T<sub>4</sub> = −(Bx)T<sub>∞</sub> − G/2</div></details><details><summary><span>Node 24</span>Upper right corner</summary><p>Only the top face loses heat to air. The right face is insulated.</p><div class="hp-eq">a<sub>23</sub>T<sub>23</sub> + a<sub>48</sub>T<sub>48</sub> − a<sub>24</sub>T<sub>24</sub> = c<sub>24</sub></div><div class="hp-eq">(u/2)T<sub>23</sub> + (v/2)T<sub>48</sub> − [(u + v + Bx)/2]T<sub>24</sub> = −(Bx/2)T<sub>∞</sub> − G/4</div></details><details><summary><span>Node 25</span>Left edge</summary><p>The left face loses heat to air. The half-width cell doubles the weight of the eastern neighbor.</p><div class="hp-eq">a<sub>1</sub>T<sub>1</sub> + a<sub>26</sub>T<sub>26</sub> + a<sub>49</sub>T<sub>49</sub> − a<sub>25</sub>T<sub>25</sub> = c<sub>25</sub></div><div class="hp-eq">(v/2)T<sub>1</sub> + uT<sub>26</sub> + (v/2)T<sub>49</sub> − [u + v + By]T<sub>25</sub> = −(By)T<sub>∞</sub> − G/2</div></details><details><summary><span>Nodes 26–47</span>Interior</summary><p>All four neighbors conduct heat. Halving the vertical spacing gives each vertical neighbor four times the horizontal weight.</p><div class="hp-eq">a<sub>2</sub>T<sub>2</sub> + a<sub>25</sub>T<sub>25</sub> + a<sub>27</sub>T<sub>27</sub> + a<sub>50</sub>T<sub>50</sub> − a<sub>26</sub>T<sub>26</sub> = c<sub>26</sub></div><div class="hp-eq">vT<sub>2</sub> + uT<sub>25</sub> + uT<sub>27</sub> + vT<sub>50</sub> − [2(u + v)]T<sub>26</sub> = −G</div></details><details><summary><span>Node 48</span>Right edge</summary><p>The insulated right face carries no heat. The western neighbor supplies the only horizontal conduction term.</p><div class="hp-eq">a<sub>24</sub>T<sub>24</sub> + a<sub>47</sub>T<sub>47</sub> + a<sub>72</sub>T<sub>72</sub> − a<sub>48</sub>T<sub>48</sub> = c<sub>48</sub></div><div class="hp-eq">(v/2)T<sub>24</sub> + uT<sub>47</sub> + (v/2)T<sub>72</sub> − [u + v]T<sub>48</sub> = −G/2</div></details><details><summary><span>Node 49</span>Lower left corner</summary><p>Both the left and bottom faces exchange heat with air. Heat also flows through the north and east faces.</p><div class="hp-eq">a<sub>25</sub>T<sub>25</sub> + a<sub>50</sub>T<sub>50</sub> − a<sub>49</sub>T<sub>49</sub> = c<sub>49</sub></div><div class="hp-eq">(v/2)T<sub>25</sub> + (u/2)T<sub>50</sub> − [(u + v + Bx + By)/2]T<sub>49</sub> = −((Bx + By)/2)T<sub>∞</sub> − G/4</div></details><details><summary><span>Node 50</span>Bottom boundary transition</summary><p>Only the left half of the bottom face is exposed. Its convection term is half that of a fully exposed bottom edge.</p><div class="hp-eq">a<sub>26</sub>T<sub>26</sub> + a<sub>49</sub>T<sub>49</sub> + a<sub>51</sub>T<sub>51</sub> − a<sub>50</sub>T<sub>50</sub> = c<sub>50</sub></div><div class="hp-eq">vT<sub>26</sub> + (u/2)T<sub>49</sub> + (u/2)T<sub>51</sub> − [u + v + Bx/2]T<sub>50</sub> = −(Bx/2)T<sub>∞</sub> − G/2</div></details><details><summary><span>Nodes 51–71</span>Insulated bottom edge</summary><p>No heat crosses the bottom face. Only the neighbor above contributes to vertical conduction.</p><div class="hp-eq">a<sub>34</sub>T<sub>34</sub> + a<sub>57</sub>T<sub>57</sub> + a<sub>59</sub>T<sub>59</sub> − a<sub>58</sub>T<sub>58</sub> = c<sub>58</sub></div><div class="hp-eq">vT<sub>34</sub> + (u/2)T<sub>57</sub> + (u/2)T<sub>59</sub> − [u + v]T<sub>58</sub> = −G/2</div></details><details><summary><span>Node 72</span>Lower right corner</summary><p>Both outside faces are insulated. Internally generated heat can leave only through the north and west faces.</p><div class="hp-eq">a<sub>48</sub>T<sub>48</sub> + a<sub>71</sub>T<sub>71</sub> − a<sub>72</sub>T<sub>72</sub> = c<sub>72</sub></div><div class="hp-eq">(v/2)T<sub>48</sub> + (u/2)T<sub>71</sub> − [(u + v)/2]T<sub>72</sub> = −G/4</div></details></div></section><section class="story-block" ><div class="pw-kicker">Part I · Steady state</div><h2>Solving 72 equations in MATLAB</h2><div class=""><div><p>Each row of A represents one energy balance. Its main diagonal holds the coefficient of the node itself. The diagonals one position away connect left and right neighbors. Those 24 positions away connect the rows above and below.</p></div></div><div class="hp-eq">A T = C</div><div class="gridwrap" tabindex="0"><table><tr><th scope="col">Matrix</th><th scope="col">Size</th><th scope="col">Role</th></tr><tr><th scope="row">A</th><td>72 × 72</td><td>Neighbor and center coefficients</td></tr><tr><th scope="row">T</th><td>72 × 1</td><td>Unknown temperatures</td></tr><tr><th scope="row">C</th><td>72 × 1</td><td>Air temperature and generation terms</td></tr></table></div><p>We assembled the five diagonals with <code>diag</code> and used <code>T = A &#92; C</code> to solve the system. Reordering the rows places the bottom of the plate at y = 0 on the plot.</p><details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>HotPlate_SteadyState.m</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>HotPlate_SteadyState.m</span><button class="copy" data-code="0"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="0">Download</button></div><pre tabindex="0"><code><span class="token-keyword">clc</span>
+<span class="token-keyword">clear</span>
+<span class="token-keyword">close</span> all
+
+<span class="token-comment">%% Constants</span>
+
+k = <span class="token-number">238</span>;           <span class="token-comment">% W/(m*K)</span>
+h = <span class="token-number">10.45</span>;         <span class="token-comment">% W/(m^2*K)</span>
+qgen = <span class="token-number">206202</span>;     <span class="token-comment">% W/m^3</span>
+T_inf = <span class="token-number">298.15</span>;    <span class="token-comment">% K</span>
+dx = <span class="token-number">0.0254</span>;       <span class="token-comment">% Horizontal spacing (m)</span>
+dy = <span class="token-number">0.0127</span>;       <span class="token-comment">% Vertical spacing (m)</span>
+W = <span class="token-number">1</span>;             <span class="token-comment">% Depth into the page (m)</span>
+
+<span class="token-comment">%% Define coefficients and Biot numbers</span>
+
+u = dy/dx;
+v = dx/dy;
+
+Bx = h*dx/k;
+By = h*dy/k;
+
+G = qgen*dx*dy/k;
+
+<span class="token-comment">%% Define main diagonal of A</span>
+
+maindiag = <span class="token-keyword">zeros</span>(<span class="token-number">72</span>,<span class="token-number">1</span>);
+
+maindiag(<span class="token-number">1</span>)     = -(u+v+Bx+By)/<span class="token-number">2</span>;
+maindiag(<span class="token-number">2</span>:<span class="token-number">23</span>)  = -(u+v+Bx);
+maindiag(<span class="token-number">24</span>)    = -(u+v+Bx)/<span class="token-number">2</span>;
+maindiag(<span class="token-number">25</span>)    = -(u+v+By);
+maindiag(<span class="token-number">26</span>:<span class="token-number">47</span>) = -<span class="token-number">2</span>*(u+v);
+maindiag(<span class="token-number">48</span>)    = -(u+v);
+maindiag(<span class="token-number">49</span>)    = -(u+v+Bx+By)/<span class="token-number">2</span>;
+maindiag(<span class="token-number">50</span>)    = -(u+v+Bx/<span class="token-number">2</span>);
+maindiag(<span class="token-number">51</span>:<span class="token-number">71</span>) = -(u+v);
+maindiag(<span class="token-number">72</span>)    = -(u+v)/<span class="token-number">2</span>;
+
+<span class="token-comment">%% Define horizontal diagonals</span>
+
+diag1 = [(u/<span class="token-number">2</span>)*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">23</span>) <span class="token-number">0</span> u*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">23</span>) ...
+         <span class="token-number">0</span> (u/<span class="token-number">2</span>)*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">23</span>)];
+
+diagminus1 = diag1;
+
+<span class="token-comment">%% Define vertical diagonals</span>
+
+vertical = [v/<span class="token-number">2</span> v*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">22</span>) v/<span class="token-number">2</span>];
+
+diagplus24 = [vertical vertical];
+
+diagminus24 = diagplus24;
+
+<span class="token-comment">%% Build the matrix A using DIAG</span>
+
+A = <span class="token-keyword">diag</span>(maindiag) + <span class="token-keyword">diag</span>(diag1,<span class="token-number">1</span>) ...
+    + <span class="token-keyword">diag</span>(diagminus1,-<span class="token-number">1</span>) ...
+    + <span class="token-keyword">diag</span>(diagplus24,<span class="token-number">24</span>) ...
+    + <span class="token-keyword">diag</span>(diagminus24,-<span class="token-number">24</span>);
+
+<span class="token-comment">%% Build the RHS vector C</span>
+
+C = <span class="token-keyword">zeros</span>(<span class="token-number">72</span>,<span class="token-number">1</span>);
+
+C(<span class="token-number">1</span>)     = -(Bx+By)*T_inf/<span class="token-number">2</span> - G/<span class="token-number">4</span>;
+C(<span class="token-number">2</span>:<span class="token-number">23</span>)  = -Bx*T_inf - G/<span class="token-number">2</span>;
+C(<span class="token-number">24</span>)    = -Bx*T_inf/<span class="token-number">2</span> - G/<span class="token-number">4</span>;
+C(<span class="token-number">25</span>)    = -By*T_inf - G/<span class="token-number">2</span>;
+C(<span class="token-number">26</span>:<span class="token-number">47</span>) = -G;
+C(<span class="token-number">48</span>)    = -G/<span class="token-number">2</span>;
+C(<span class="token-number">49</span>)    = -(Bx+By)*T_inf/<span class="token-number">2</span> - G/<span class="token-number">4</span>;
+C(<span class="token-number">50</span>)    = -Bx*T_inf/<span class="token-number">2</span> - G/<span class="token-number">2</span>;
+C(<span class="token-number">51</span>:<span class="token-number">71</span>) = -G/<span class="token-number">2</span>;
+C(<span class="token-number">72</span>)    = -G/<span class="token-number">4</span>;
+
+<span class="token-comment">%% Solve the system using MLDIVIDE</span>
+
+T = A \ C;
+
+<span class="token-comment">%% Organize temperatures for contour plot</span>
+
 Tplot = <span class="token-keyword">zeros</span>(<span class="token-number">3</span>,<span class="token-number">24</span>);
-Tplot(<span class="token-number">1</span>,:) = T(<span class="token-number">1</span>:<span class="token-number">24</span>); <span class="token-comment">%row 1 is nodes 1-24</span>
-Tplot(<span class="token-number">2</span>,:) = T(<span class="token-number">25</span>:<span class="token-number">48</span>); <span class="token-comment">%row 2, nodes 25-48</span>
-Tplot(<span class="token-number">3</span>,:) = T(<span class="token-number">49</span>:<span class="token-number">72</span>); <span class="token-comment">%row 3, nodes 49-72</span>
-X = <span class="token-number">1</span>:<span class="token-number">24</span>; <span class="token-comment">% mm</span>
-Y = <span class="token-number">1</span>:<span class="token-number">3</span>; <span class="token-comment">% mm</span>
+
+Tplot(<span class="token-number">1</span>,:) = T(<span class="token-number">49</span>:<span class="token-number">72</span>).&#39;;   <span class="token-comment">% Bottom row</span>
+Tplot(<span class="token-number">2</span>,:) = T(<span class="token-number">25</span>:<span class="token-number">48</span>).&#39;;   <span class="token-comment">% Middle row</span>
+Tplot(<span class="token-number">3</span>,:) = T(<span class="token-number">1</span>:<span class="token-number">24</span>).&#39;;    <span class="token-comment">% Top row</span>
+
+X = linspace(<span class="token-number">0</span>,<span class="token-number">23</span>*dx*<span class="token-number">1000</span>,<span class="token-number">24</span>); <span class="token-comment">% mm</span>
+Y = linspace(<span class="token-number">0</span>,<span class="token-number">2</span>*dy*<span class="token-number">1000</span>,<span class="token-number">3</span>);   <span class="token-comment">% mm</span>
+
+<span class="token-comment">%% Create contour plot</span>
+
 figure(<span class="token-number">1</span>)
-contourf(X,Y,Tplot)
-<span class="token-comment">%set(gca,&#39;YDir&#39;,&#39;reverse&#39;)</span>
-axis equal
-xlabel(<span class="token-string">&#39;x (mm)&#39;</span>)
-ylabel(<span class="token-string">&#39;y (mm)&#39;</span>)
-c = colorbar;
-c.Label.String = <span class="token-string">&#39;Temperature (K)&#39;</span>
-</code></pre></div></details></section><section class="story-block">
- <div class=""><div class="story-text"><h2>Following the warm-up</h2><p>The transient model tracks temperature as a function of time. Viewing successive temperature fields shows how heat spreads across the plate before it approaches the steady-state distribution.</p></div></div>
- 
- 
- 
- </section></div>
+
+contourf(X,Y,Tplot,<span class="token-number">20</span>)
+
+axis equal tight
+
+xlabel(<span class="token-string">&#39;X-Axis Distance (mm)&#39;</span>)
+ylabel(<span class="token-string">&#39;Y-Axis Distance (mm)&#39;</span>)
+
+cb = colorbar(<span class="token-string">&#39;southoutside&#39;</span>);
+cb.Label.String = <span class="token-string">&#39;Temperature (K)&#39;</span>;
+
+title(<span class="token-string">&#39;Hot Plate 2-D Steady-State Contour Plot&#39;</span>)
+
+<span class="token-comment">%% Conservation of energy</span>
+
+theta = T - T_inf;
+
+<span class="token-comment">% Heat loss through top surface</span>
+Qtop = h*W*dx*(theta(<span class="token-number">1</span>)/<span class="token-number">2</span> + sum(theta(<span class="token-number">2</span>:<span class="token-number">23</span>)) ...
+       + theta(<span class="token-number">24</span>)/<span class="token-number">2</span>);
+
+<span class="token-comment">% Heat loss through left surface</span>
+Qleft = h*W*dy*(theta(<span class="token-number">1</span>)/<span class="token-number">2</span> + theta(<span class="token-number">25</span>) ...
+        + theta(<span class="token-number">49</span>)/<span class="token-number">2</span>);
+
+<span class="token-comment">% Heat loss through exposed bottom surface</span>
+Qbottom = h*W*dx*(theta(<span class="token-number">49</span>) + theta(<span class="token-number">50</span>))/<span class="token-number">2</span>;
+
+<span class="token-comment">% Total heat generated</span>
+Qgenerated = qgen*(<span class="token-number">23</span>*dx)*(<span class="token-number">2</span>*dy)*W;
+
+<span class="token-comment">% Total heat dissipated</span>
+Qout = Qtop + Qleft + Qbottom;
+
+<span class="token-comment">%% Display results</span>
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Minimum temperature = %.4f K\n&#39;</span>,min(T))
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Maximum temperature = %.4f K\n&#39;</span>,max(T))
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat generated = %.4f W\n&#39;</span>,Qgenerated)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat lost = %.4f W\n&#39;</span>,Qout)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Energy balance error = %.3e W\n&#39;</span>, ...
+        abs(Qgenerated-Qout))
+</code></pre></div></details></section><section class="story-block" ><div class="pw-kicker">Part I · Steady state</div><h2>Where the plate gets hottest</h2><div class=""><div><p>The upper-left corner loses heat through two exposed faces. The lower-right corner touches two insulated faces, so heat there must travel through the aluminum before it can escape.</p></div><div class="figures solo "><figure class=""><button type="button" class="zoom" data-zoom="13" aria-label="Enlarge image — Hot plate steady-state temperature distribution in kelvin"><img src="./steady-matlab.webp" alt="Hot plate steady-state temperature distribution in kelvin" loading="lazy"><span class="magnify"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></figure></div></div><div class="pw-stats"><div><b>479.50 °C</b><span>Coolest · Node 1</span></div><div><b>490.54 °C</b><span>Hottest · Node 72</span></div><div><b>11.04 °C</b><span>Temperature spread</span></div></div><h3>Energy conservation check</h3><p>The simulated plate generates 3,059.7655 W per meter of depth. Adding the losses through the top, left and exposed bottom surfaces gives the same 3,059.7655 W to four decimal places. The contour scale is in kelvin. Subtract 273.15 to convert to Celsius.</p></section><section class="story-block" id="plate-transient"><div class="pw-kicker">Part II · Transient</div><h2>Transient energy balance and nodal equations</h2><div class=""><div><p>During warm-up, the plate generates heat faster than it releases heat to the air. The difference increases the thermal energy stored in the aluminum.</p></div></div><div class="hp-eq">Ė<sub>in</sub> − Ė<sub>out</sub> + Ė<sub>gen</sub> = Ė<sub>st</sub></div><div class="hp-eq">q̇V<sub>plate</sub> − Q̇<sub>out</sub><sup>p</sup> = Σ ρc<sub>p</sub>V<sub>m,n</sub> (T<sub>m,n</sub><sup>p+1</sup> − T<sub>m,n</sub><sup>p</sup>)/Δt</div><p>We started at 298.15 K and used forward Euler to advance all 72 nodes together. The indices (m, n) locate a node. Superscripts p and p + 1 mark the current and next time steps.</p><div class="plate-list"><details><summary>Energy balance at a single node</summary><div class="hp-eq">Q̇<sub>W</sub><sup>p</sup> + Q̇<sub>E</sub><sup>p</sup> + Q̇<sub>S</sub><sup>p</sup> + Q̇<sub>N</sub><sup>p</sup> + hA<sub>exp</sub>(T<sub>∞</sub> − T<sub>m,n</sub><sup>p</sup>) + q̇V<sub>m,n</sub> = ρc<sub>p</sub>V<sub>m,n</sub>(T<sub>m,n</sub><sup>p+1</sup> − T<sub>m,n</sub><sup>p</sup>)/Δt</div><p>Each conduction term uses the same face area and spacing as the steady-state balance. All heat rates use temperatures at the start of the step.</p></details><details><summary>Fourier numbers and MATLAB coefficients</summary><div class="gridwrap" tabindex="0"><table><tr><th scope="col">Symbol</th><th scope="col">Definition</th><th scope="col">Meaning</th></tr><tr><th scope="row">α</th><td>k/(ρcₚ)</td><td>Thermal diffusivity</td></tr><tr><th scope="row">Fx, Fy</th><td>αΔt/Δx², αΔt/Δy²</td><td>Fourier numbers</td></tr><tr><th scope="row">Bx, By</th><td>hΔx/k, hΔy/k</td><td>Biot numbers</td></tr><tr><th scope="row">Ux, Uy</th><td>2BxFx, 2ByFy</td><td>Convection weights</td></tr><tr><th scope="row">S</th><td>q̇Δt/(ρcₚ)</td><td>Temperature rise from generation per step</td></tr></table></div><p>With the minus sign in the coefficient form, −a at the center equals the MATLAB main diagonal, 1 − 2Fx − 2Fy − β. The constant is c = βT∞ + S. The exposed faces determine β.</p></details><details><summary>Time-step stability limits</summary><p>The center weight must remain nonnegative. We selected the smallest allowable step across all ten groups.</p><div class="hp-eq">r = 2α(1/Δx² + 1/Δy²)<br>rx = 2h/(ρcₚΔx)　 ·　 ry = 2h/(ρcₚΔy)</div><div class="gridwrap" tabindex="0"><table><tr><th scope="col">Group</th><th scope="col">Location</th><th scope="col">Limit (s)</th></tr><tr><th scope="row">Node 1</th><td>Upper left corner</td><td>0.6582733</td></tr><tr><th scope="row">Nodes 2–23</th><td>Top edge</td><td>0.6584201</td></tr><tr><th scope="row">Node 24</th><td>Upper right corner</td><td>0.6584201</td></tr><tr><th scope="row">Node 25</th><td>Left edge</td><td>0.6585669</td></tr><tr><th scope="row">Nodes 26–47</th><td>Interior</td><td>0.6587138</td></tr><tr><th scope="row">Node 48</th><td>Right edge</td><td>0.6587138</td></tr><tr><th scope="row">Node 49</th><td>Lower left corner</td><td>0.6582733</td></tr><tr><th scope="row">Node 50</th><td>Bottom boundary transition</td><td>0.6585669</td></tr><tr><th scope="row">Nodes 51–71</th><td>Insulated bottom edge</td><td>0.6587138</td></tr><tr><th scope="row">Node 72</th><td>Lower right corner</td><td>0.6587138</td></tr></table></div></details></div><h3>Transient nodal equations</h3><p>Nodes 1 and 49 set the time step for the whole grid at approximately 0.6582733 s. Expand a group to see its update equation, substituted coefficients and stability limit.</p><div class="plate-list"><details><summary><span>Node 1</span>Upper left corner</summary><p>Both exposed edges lose heat to air. The corner contains one quarter of a full cell.</p><div class="hp-eq">a<sub>2</sub>T<sub>2</sub><sup>p</sup> + a<sub>25</sub>T<sub>25</sub><sup>p</sup> − a<sub>1</sub>T<sub>1</sub><sup>p</sup> + c<sub>1</sub> = T<sub>1</sub><sup>p+1</sup></div><div class="hp-eq">2FxT<sub>2</sub><sup>p</sup> + 2FyT<sub>25</sub><sup>p</sup> − [2Fx + 2Fy + Ux + Uy − 1]T<sub>1</sub><sup>p</sup> + (Ux + Uy)T<sub>∞</sub> + S = T<sub>1</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r + rx + ry) ≈ 0.6582733 s</div></details><details><summary><span>Nodes 2–23</span>Top edge</summary><p>Air cools the top face. The half-height cell doubles the weight of the neighbor below.</p><div class="hp-eq">a<sub>3</sub>T<sub>3</sub><sup>p</sup> + a<sub>5</sub>T<sub>5</sub><sup>p</sup> + a<sub>28</sub>T<sub>28</sub><sup>p</sup> − a<sub>4</sub>T<sub>4</sub><sup>p</sup> + c<sub>4</sub> = T<sub>4</sub><sup>p+1</sup></div><div class="hp-eq">FxT<sub>3</sub><sup>p</sup> + FxT<sub>5</sub><sup>p</sup> + 2FyT<sub>28</sub><sup>p</sup> − [2Fx + 2Fy + Uy − 1]T<sub>4</sub><sup>p</sup> + (Uy)T<sub>∞</sub> + S = T<sub>4</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r + ry) ≈ 0.6584201 s</div></details><details><summary><span>Node 24</span>Upper right corner</summary><p>Only the top face loses heat to air. The right face is insulated.</p><div class="hp-eq">a<sub>23</sub>T<sub>23</sub><sup>p</sup> + a<sub>48</sub>T<sub>48</sub><sup>p</sup> − a<sub>24</sub>T<sub>24</sub><sup>p</sup> + c<sub>24</sub> = T<sub>24</sub><sup>p+1</sup></div><div class="hp-eq">2FxT<sub>23</sub><sup>p</sup> + 2FyT<sub>48</sub><sup>p</sup> − [2Fx + 2Fy + Uy − 1]T<sub>24</sub><sup>p</sup> + (Uy)T<sub>∞</sub> + S = T<sub>24</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r + ry) ≈ 0.6584201 s</div></details><details><summary><span>Node 25</span>Left edge</summary><p>The left face loses heat to air. The half-width cell doubles the weight of the eastern neighbor.</p><div class="hp-eq">a<sub>1</sub>T<sub>1</sub><sup>p</sup> + a<sub>26</sub>T<sub>26</sub><sup>p</sup> + a<sub>49</sub>T<sub>49</sub><sup>p</sup> − a<sub>25</sub>T<sub>25</sub><sup>p</sup> + c<sub>25</sub> = T<sub>25</sub><sup>p+1</sup></div><div class="hp-eq">FyT<sub>1</sub><sup>p</sup> + 2FxT<sub>26</sub><sup>p</sup> + FyT<sub>49</sub><sup>p</sup> − [2Fx + 2Fy + Ux − 1]T<sub>25</sub><sup>p</sup> + (Ux)T<sub>∞</sub> + S = T<sub>25</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r + rx) ≈ 0.6585669 s</div></details><details><summary><span>Nodes 26–47</span>Interior</summary><p>All four neighbors conduct heat. Halving the vertical spacing gives each vertical neighbor four times the horizontal weight.</p><div class="hp-eq">a<sub>2</sub>T<sub>2</sub><sup>p</sup> + a<sub>25</sub>T<sub>25</sub><sup>p</sup> + a<sub>27</sub>T<sub>27</sub><sup>p</sup> + a<sub>50</sub>T<sub>50</sub><sup>p</sup> − a<sub>26</sub>T<sub>26</sub><sup>p</sup> + c<sub>26</sub> = T<sub>26</sub><sup>p+1</sup></div><div class="hp-eq">FyT<sub>2</sub><sup>p</sup> + FxT<sub>25</sub><sup>p</sup> + FxT<sub>27</sub><sup>p</sup> + FyT<sub>50</sub><sup>p</sup> − [2Fx + 2Fy − 1]T<sub>26</sub><sup>p</sup> + S = T<sub>26</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r) ≈ 0.6587138 s</div></details><details><summary><span>Node 48</span>Right edge</summary><p>The insulated right face carries no heat. The western neighbor supplies the only horizontal conduction term.</p><div class="hp-eq">a<sub>24</sub>T<sub>24</sub><sup>p</sup> + a<sub>47</sub>T<sub>47</sub><sup>p</sup> + a<sub>72</sub>T<sub>72</sub><sup>p</sup> − a<sub>48</sub>T<sub>48</sub><sup>p</sup> + c<sub>48</sub> = T<sub>48</sub><sup>p+1</sup></div><div class="hp-eq">FyT<sub>24</sub><sup>p</sup> + 2FxT<sub>47</sub><sup>p</sup> + FyT<sub>72</sub><sup>p</sup> − [2Fx + 2Fy − 1]T<sub>48</sub><sup>p</sup> + S = T<sub>48</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r) ≈ 0.6587138 s</div></details><details><summary><span>Node 49</span>Lower left corner</summary><p>Both the left and bottom faces exchange heat with air. Heat also flows through the north and east faces.</p><div class="hp-eq">a<sub>25</sub>T<sub>25</sub><sup>p</sup> + a<sub>50</sub>T<sub>50</sub><sup>p</sup> − a<sub>49</sub>T<sub>49</sub><sup>p</sup> + c<sub>49</sub> = T<sub>49</sub><sup>p+1</sup></div><div class="hp-eq">2FyT<sub>25</sub><sup>p</sup> + 2FxT<sub>50</sub><sup>p</sup> − [2Fx + 2Fy + Ux + Uy − 1]T<sub>49</sub><sup>p</sup> + (Ux + Uy)T<sub>∞</sub> + S = T<sub>49</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r + rx + ry) ≈ 0.6582733 s</div></details><details><summary><span>Node 50</span>Bottom boundary transition</summary><p>Only the left half of the bottom face is exposed. Its convection term is half that of a fully exposed bottom edge.</p><div class="hp-eq">a<sub>26</sub>T<sub>26</sub><sup>p</sup> + a<sub>49</sub>T<sub>49</sub><sup>p</sup> + a<sub>51</sub>T<sub>51</sub><sup>p</sup> − a<sub>50</sub>T<sub>50</sub><sup>p</sup> + c<sub>50</sub> = T<sub>50</sub><sup>p+1</sup></div><div class="hp-eq">2FyT<sub>26</sub><sup>p</sup> + FxT<sub>49</sub><sup>p</sup> + FxT<sub>51</sub><sup>p</sup> − [2Fx + 2Fy + Uy/2 − 1]T<sub>50</sub><sup>p</sup> + (Uy/2)T<sub>∞</sub> + S = T<sub>50</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r + ry/2) ≈ 0.6585669 s</div></details><details><summary><span>Nodes 51–71</span>Insulated bottom edge</summary><p>No heat crosses the bottom face. Only the neighbor above contributes to vertical conduction.</p><div class="hp-eq">a<sub>34</sub>T<sub>34</sub><sup>p</sup> + a<sub>57</sub>T<sub>57</sub><sup>p</sup> + a<sub>59</sub>T<sub>59</sub><sup>p</sup> − a<sub>58</sub>T<sub>58</sub><sup>p</sup> + c<sub>58</sub> = T<sub>58</sub><sup>p+1</sup></div><div class="hp-eq">2FyT<sub>34</sub><sup>p</sup> + FxT<sub>57</sub><sup>p</sup> + FxT<sub>59</sub><sup>p</sup> − [2Fx + 2Fy − 1]T<sub>58</sub><sup>p</sup> + S = T<sub>58</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r) ≈ 0.6587138 s</div></details><details><summary><span>Node 72</span>Lower right corner</summary><p>Both outside faces are insulated. Internally generated heat can leave only through the north and west faces.</p><div class="hp-eq">a<sub>48</sub>T<sub>48</sub><sup>p</sup> + a<sub>71</sub>T<sub>71</sub><sup>p</sup> − a<sub>72</sub>T<sub>72</sub><sup>p</sup> + c<sub>72</sub> = T<sub>72</sub><sup>p+1</sup></div><div class="hp-eq">2FyT<sub>48</sub><sup>p</sup> + 2FxT<sub>71</sub><sup>p</sup> − [2Fx + 2Fy − 1]T<sub>72</sub><sup>p</sup> + S = T<sub>72</sub><sup>p+1</sup></div><p>Time-step limit for this group</p><div class="hp-eq">Δt ≤ 1 / (r) ≈ 0.6587138 s</div></details></div></section><section class="story-block" ><div class="pw-kicker">Part II · Transient</div><h2>Tracking the temperature in MATLAB</h2><div class=""><div><p>We compared each node with its own steady-state temperature. For each node, we divided the remaining temperature difference by its full predicted rise, then averaged the absolute values across all 72 nodes.</p></div></div><ol class="pw-flow"><li>Start at 298.15 K</li><li>Update all 72 nodes</li><li>Advance by Δt</li><li>Check mean error</li></ol><p>Repeat the update while the mean error is at least 5%. Stop at the first step below 5%.</p><details class="code"><summary><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span class="code-title">View code</span><small>HotPlate_Transient.m</small><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><div class="code-body"><div class="code-tools"><span>HotPlate_Transient.m</span><button class="copy" data-code="1"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button><button data-save-code="1">Download</button></div><pre tabindex="0"><code><span class="token-keyword">clc</span>
+<span class="token-keyword">clear</span>
+<span class="token-keyword">close</span> all
+
+<span class="token-comment">%% Constants</span>
+k = <span class="token-number">238</span>;               <span class="token-comment">% W/(m*K)</span>
+h = <span class="token-number">10.45</span>;             <span class="token-comment">% W/(m^2*K)</span>
+qgen = <span class="token-number">206202</span>;         <span class="token-comment">% W/m^3</span>
+T_inf = <span class="token-number">298.15</span>;        <span class="token-comment">% K</span>
+T_initial = <span class="token-number">298.15</span>;    <span class="token-comment">% K</span>
+rho = <span class="token-number">2700</span>;            <span class="token-comment">% kg/m^3</span>
+cp = <span class="token-number">900</span>;              <span class="token-comment">% J/(kg*K)</span>
+W = <span class="token-number">1</span>;                 <span class="token-comment">% Depth into the page (m)</span>
+L = <span class="token-number">0.5842</span>;            <span class="token-comment">% Plate width (m)</span>
+H = <span class="token-number">0.0254</span>;            <span class="token-comment">% Plate height (m)</span>
+
+dx = L/<span class="token-number">23</span>;             <span class="token-comment">% Horizontal spacing (m)</span>
+dy = H/<span class="token-number">2</span>;              <span class="token-comment">% Vertical spacing (m)</span>
+
+<span class="token-comment">% Thermal diffusivity</span>
+alpha = k/(rho*cp);
+
+<span class="token-comment">% Biot numbers</span>
+Bx = h*dx/k;
+By = h*dy/k;
+
+<span class="token-comment">%% Stability criterion</span>
+
+r = <span class="token-number">2</span>*alpha*(<span class="token-number">1</span>/dx^<span class="token-number">2</span> + <span class="token-number">1</span>/dy^<span class="token-number">2</span>);
+rx = <span class="token-number">2</span>*h/(rho*cp*dx);
+ry = <span class="token-number">2</span>*h/(rho*cp*dy);
+
+deltat_1 = <span class="token-number">1</span>/(r+rx+ry);    <span class="token-comment">% Node 1</span>
+deltat_2 = <span class="token-number">1</span>/(r+ry);       <span class="token-comment">% Nodes 2-23</span>
+deltat_3 = <span class="token-number">1</span>/(r+ry);       <span class="token-comment">% Node 24</span>
+deltat_4 = <span class="token-number">1</span>/(r+rx);       <span class="token-comment">% Node 25</span>
+deltat_5 = <span class="token-number">1</span>/r;            <span class="token-comment">% Nodes 26-47</span>
+deltat_6 = <span class="token-number">1</span>/r;            <span class="token-comment">% Node 48</span>
+deltat_7 = <span class="token-number">1</span>/(r+rx+ry);    <span class="token-comment">% Node 49</span>
+deltat_8 = <span class="token-number">1</span>/(r+ry/<span class="token-number">2</span>);     <span class="token-comment">% Node 50</span>
+deltat_9 = <span class="token-number">1</span>/r;            <span class="token-comment">% Nodes 51-71</span>
+deltat_10 = <span class="token-number">1</span>/r;           <span class="token-comment">% Node 72</span>
+
+<span class="token-comment">% Select the smallest allowable time step</span>
+deltat = min([deltat_1 deltat_2 deltat_3 deltat_4 ...
+    deltat_5 deltat_6 deltat_7 deltat_8 deltat_9 deltat_10]);
+
+<span class="token-comment">%% Fourier numbers</span>
+
+Fx = alpha*deltat/dx^<span class="token-number">2</span>;
+Fy = alpha*deltat/dy^<span class="token-number">2</span>;
+
+<span class="token-comment">%% Define coefficients</span>
+
+Ux = <span class="token-number">2</span>*Bx*Fx;
+Uy = <span class="token-number">2</span>*By*Fy;
+
+<span class="token-comment">% Heat generation term</span>
+S = qgen*deltat/(rho*cp);
+
+<span class="token-comment">% Coefficients multiplying T_inf</span>
+beta = <span class="token-keyword">zeros</span>(<span class="token-number">72</span>,<span class="token-number">1</span>);
+
+beta(<span class="token-number">1</span>) = Ux + Uy;         <span class="token-comment">% Node 1</span>
+beta(<span class="token-number">2</span>:<span class="token-number">23</span>) = Uy;           <span class="token-comment">% Nodes 2-23</span>
+beta(<span class="token-number">24</span>) = Uy;             <span class="token-comment">% Node 24</span>
+beta(<span class="token-number">25</span>) = Ux;             <span class="token-comment">% Node 25</span>
+beta(<span class="token-number">26</span>:<span class="token-number">47</span>) = <span class="token-number">0</span>;           <span class="token-comment">% Nodes 26-47</span>
+beta(<span class="token-number">48</span>) = <span class="token-number">0</span>;              <span class="token-comment">% Node 48</span>
+beta(<span class="token-number">49</span>) = Ux + Uy;        <span class="token-comment">% Node 49</span>
+beta(<span class="token-number">50</span>) = Uy/<span class="token-number">2</span>;           <span class="token-comment">% Node 50</span>
+beta(<span class="token-number">51</span>:<span class="token-number">71</span>) = <span class="token-number">0</span>;           <span class="token-comment">% Nodes 51-71</span>
+beta(<span class="token-number">72</span>) = <span class="token-number">0</span>;              <span class="token-comment">% Node 72</span>
+
+<span class="token-comment">%% Build the diagonals of the matrix</span>
+
+<span class="token-comment">% Main diagonal</span>
+maindiag = <span class="token-number">1</span> - <span class="token-number">2</span>*Fx - <span class="token-number">2</span>*Fy - beta;
+
+<span class="token-comment">% Remove small numerical roundoff errors</span>
+maindiag(abs(maindiag) &lt; 1e-<span class="token-number">15</span>) = <span class="token-number">0</span>;
+
+<span class="token-comment">% Positive 1 diagonal (East neighbors)</span>
+diagplus1 = Fx*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">71</span>);
+
+diagplus1([<span class="token-number">1</span> <span class="token-number">25</span> <span class="token-number">49</span>]) = <span class="token-number">2</span>*Fx;
+diagplus1([<span class="token-number">24</span> <span class="token-number">48</span>]) = <span class="token-number">0</span>;
+
+<span class="token-comment">% Negative 1 diagonal (West neighbors)</span>
+diagminus1 = Fx*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">71</span>);
+
+diagminus1([<span class="token-number">23</span> <span class="token-number">47</span> <span class="token-number">71</span>]) = <span class="token-number">2</span>*Fx;
+diagminus1([<span class="token-number">24</span> <span class="token-number">48</span>]) = <span class="token-number">0</span>;
+
+<span class="token-comment">% Positive 24 diagonal (South neighbors)</span>
+diagplus24 = [<span class="token-number">2</span>*Fy*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>) Fy*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>)];
+
+<span class="token-comment">% Negative 24 diagonal (North neighbors)</span>
+diagminus24 = [Fy*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>) <span class="token-number">2</span>*Fy*<span class="token-keyword">ones</span>(<span class="token-number">1</span>,<span class="token-number">24</span>)];
+
+<span class="token-comment">%% Build the matrix using DIAG</span>
+
+P = <span class="token-keyword">diag</span>(maindiag) + <span class="token-keyword">diag</span>(diagplus1,<span class="token-number">1</span>) ...
+    + <span class="token-keyword">diag</span>(diagminus1,-<span class="token-number">1</span>) ...
+    + <span class="token-keyword">diag</span>(diagplus24,<span class="token-number">24</span>) ...
+    + <span class="token-keyword">diag</span>(diagminus24,-<span class="token-number">24</span>);
+
+<span class="token-comment">% Constant terms from convection and heat generation</span>
+C = beta*T_inf + S;
+
+<span class="token-comment">% Combine the matrix and constant terms</span>
+A = [P C];
+
+<span class="token-comment">%% Calculate steady-state temperatures</span>
+
+<span class="token-comment">% At steady state, Tss = P*Tss + C</span>
+
+Tss = (eye(<span class="token-number">72</span>) - P) \ C;
+
+<span class="token-comment">%% Define control volumes for energy balance</span>
+
+<span class="token-comment">% Full control volumes</span>
+V = dx*dy*W*<span class="token-keyword">ones</span>(<span class="token-number">72</span>,<span class="token-number">1</span>);
+
+<span class="token-comment">% Quarter control volumes</span>
+V([<span class="token-number">1</span> <span class="token-number">24</span> <span class="token-number">49</span> <span class="token-number">72</span>]) = <span class="token-number">0.25</span>*dx*dy*W;
+
+<span class="token-comment">% Half control volumes</span>
+V([<span class="token-number">2</span>:<span class="token-number">23</span> <span class="token-number">25</span> <span class="token-number">48</span> <span class="token-number">50</span>:<span class="token-number">71</span>]) = <span class="token-number">0.5</span>*dx*dy*W;
+
+<span class="token-comment">%% Define exposed lengths for convection</span>
+
+Lexp = <span class="token-keyword">zeros</span>(<span class="token-number">72</span>,<span class="token-number">1</span>);
+
+Lexp(<span class="token-number">1</span>) = dx/<span class="token-number">2</span> + dy/<span class="token-number">2</span>;
+Lexp(<span class="token-number">2</span>:<span class="token-number">23</span>) = dx;
+Lexp(<span class="token-number">24</span>) = dx/<span class="token-number">2</span>;
+Lexp(<span class="token-number">25</span>) = dy;
+Lexp(<span class="token-number">49</span>) = dx/<span class="token-number">2</span> + dy/<span class="token-number">2</span>;
+Lexp(<span class="token-number">50</span>) = dx/<span class="token-number">2</span>;
+
+<span class="token-comment">%% Steady-state energy balance</span>
+
+Qin = <span class="token-number">0</span>;
+
+Qgen = qgen*L*H*W;
+
+Qout_ss = h*W*sum(Lexp.*(Tss - T_inf));
+
+SS_error = abs(Qin + Qgen - Qout_ss);
+
+<span class="token-comment">%% Initial temperature distribution</span>
+
+T = T_initial*<span class="token-keyword">ones</span>(<span class="token-number">72</span>,<span class="token-number">1</span>);
+
+T_history = T;
+
+step = <span class="token-number">0</span>;
+meanerr = <span class="token-number">1</span>;
+maxResidual = <span class="token-number">0</span>;
+
+<span class="token-comment">%% March forward in time</span>
+
+<span class="token-keyword">while</span> meanerr &gt;= <span class="token-number">0.05</span>
+
+    <span class="token-comment">% Store previous temperatures</span>
+    Told = T;
+
+    previousError = meanerr;
+
+    <span class="token-comment">% Advance to the next time step</span>
+    T = A*[Told; <span class="token-number">1</span>];
+
+    <span class="token-comment">% Update step counter</span>
+    step = step + <span class="token-number">1</span>;
+
+    <span class="token-comment">% Store temperatures at every time step</span>
+    T_history(:,step+<span class="token-number">1</span>) = T;
+
+    <span class="token-comment">% Calculate normalized error</span>
+    err = abs((Tss - T)./(Tss - T_initial));
+
+    <span class="token-comment">% Calculate average error across all 72 nodes</span>
+    meanerr = mean(err);
+
+    <span class="token-comment">%% Transient energy balance</span>
+
+    <span class="token-comment">% Heat lost through convection</span>
+    Qout = h*W*sum(Lexp.*(Told - T_inf));
+
+    <span class="token-comment">% Rate of thermal energy storage</span>
+    dEst_dt = rho*cp*sum(V.*(T - Told))/deltat;
+
+    <span class="token-comment">% Energy balance error</span>
+    residual = Qin + Qgen - Qout - dEst_dt;
+
+    maxResidual = max(maxResidual,abs(residual));
+
+<span class="token-keyword">end</span>
+
+<span class="token-comment">%% Final temperatures and time</span>
+
+Tfinal = T;
+
+Tprev = Told;
+
+time = (<span class="token-number">0</span>:step)*deltat;
+
+total_time = step*deltat;
+
+<span class="token-comment">%% Display results</span>
+
+<span class="token-keyword">disp</span>(<span class="token-string">&#39;----- TRANSIENT RESULTS -----&#39;</span>)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Time step = %.10f s\n&#39;</span>,deltat)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Fourier number x = %.10f\n&#39;</span>,Fx)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Fourier number y = %.10f\n&#39;</span>,Fy)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Biot number x = %.10f\n&#39;</span>,Bx)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Biot number y = %.10f\n&#39;</span>,By)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Number of iterations = %d\n&#39;</span>,step)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Total time = %.4f seconds\n&#39;</span>,total_time)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Total time = %.4f hours\n&#39;</span>,total_time/<span class="token-number">3600</span>)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Previous average error = %.6f%%\n&#39;</span>,<span class="token-number">100</span>*previousError)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Final average error = %.6f%%\n&#39;</span>,<span class="token-number">100</span>*meanerr)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Minimum transient temperature = %.4f K\n&#39;</span>,min(Tfinal))
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Maximum transient temperature = %.4f K\n&#39;</span>,max(Tfinal))
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Minimum steady-state temperature = %.4f K\n&#39;</span>,min(Tss))
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Maximum steady-state temperature = %.4f K\n&#39;</span>,max(Tss))
+
+<span class="token-comment">%% Display steady-state energy balance</span>
+
+<span class="token-keyword">disp</span>(<span class="token-string">&#39;----- STEADY-STATE ENERGY BALANCE -----&#39;</span>)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat input = %.6f W\n&#39;</span>,Qin)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat generation = %.6f W\n&#39;</span>,Qgen)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat loss = %.6f W\n&#39;</span>,Qout_ss)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Energy balance error = %.6e W\n&#39;</span>,SS_error)
+
+<span class="token-comment">%% Display transient energy balance</span>
+
+<span class="token-keyword">disp</span>(<span class="token-string">&#39;----- TRANSIENT ENERGY BALANCE -----&#39;</span>)
+
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat input = %.6f W\n&#39;</span>,Qin)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat generation = %.6f W\n&#39;</span>,Qgen)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Heat loss = %.6f W\n&#39;</span>,Qout)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Energy storage rate = %.6f W\n&#39;</span>,dEst_dt)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Qgen - Qout = %.6f W\n&#39;</span>,Qgen-Qout)
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Energy balance error = %.6e W\n&#39;</span>,abs(residual))
+<span class="token-keyword">fprintf</span>(<span class="token-string">&#39;Maximum energy balance error = %.6e W\n&#39;</span>,maxResidual)
+
+<span class="token-comment">%% Animated contour plot</span>
+
+X = linspace(<span class="token-number">0</span>,<span class="token-number">584.2</span>,<span class="token-number">24</span>);   <span class="token-comment">% mm</span>
+Y = linspace(<span class="token-number">0</span>,<span class="token-number">25.4</span>,<span class="token-number">3</span>);     <span class="token-comment">% mm</span>
+
+<span class="token-comment">% Display 301 frames from initial to final temperature</span>
+frames = round(linspace(<span class="token-number">1</span>,step+<span class="token-number">1</span>,<span class="token-number">301</span>));
+
+<span class="token-comment">% Change to true to save the animation as an MP4</span>
+saveVideo = false;
+
+figure(<span class="token-number">1</span>)
+
+set(gcf,<span class="token-string">&#39;Color&#39;</span>,<span class="token-string">&#39;w&#39;</span>,<span class="token-string">&#39;Position&#39;</span>,[<span class="token-number">60</span> <span class="token-number">100</span> <span class="token-number">1100</span> <span class="token-number">340</span>])
+set(gcf,<span class="token-string">&#39;Resize&#39;</span>,<span class="token-string">&#39;off&#39;</span>)
+
+ax = axes;
+
+hold(ax,<span class="token-string">&#39;on&#39;</span>)
+
+colormap(ax,parula(<span class="token-number">256</span>))
+
+clim(ax,[T_initial max(Tss)])
+
+cb = colorbar(ax,<span class="token-string">&#39;southoutside&#39;</span>);
+cb.Label.String = <span class="token-string">&#39;Temperature (K)&#39;</span>;
+
+cb.Position = [<span class="token-number">0.20</span> <span class="token-number">0.18</span> <span class="token-number">0.60</span> <span class="token-number">0.045</span>];
+ax.Position = [<span class="token-number">0.09</span> <span class="token-number">0.49</span> <span class="token-number">0.85</span> <span class="token-number">0.31</span>];
+
+axis(ax,<span class="token-string">&#39;equal&#39;</span>)
+
+xlim(ax,[<span class="token-number">0</span> <span class="token-number">584.2</span>])
+ylim(ax,[<span class="token-number">0</span> <span class="token-number">25.4</span>])
+
+set(ax,<span class="token-string">&#39;YDir&#39;</span>,<span class="token-string">&#39;normal&#39;</span>)
+
+set(ax,<span class="token-string">&#39;YTick&#39;</span>,[<span class="token-number">0</span> <span class="token-number">25.4</span>])
+set(ax,<span class="token-string">&#39;XTick&#39;</span>,[<span class="token-number">0</span> <span class="token-number">100</span> <span class="token-number">200</span> <span class="token-number">300</span> <span class="token-number">400</span> <span class="token-number">500</span> <span class="token-number">584.2</span>])
+
+xlabel(ax,<span class="token-string">&#39;X-Axis Distance (mm)&#39;</span>)
+ylabel(ax,<span class="token-string">&#39;Y-Axis Distance (mm)&#39;</span>)
+
+box(ax,<span class="token-string">&#39;on&#39;</span>)
+
+
+
+<span class="token-comment">%% Animate temperature distribution</span>
+
+<span class="token-keyword">for</span> j = frames
+
+    Tframe = T_history(:,j);
+
+    Tplot = <span class="token-keyword">zeros</span>(<span class="token-number">3</span>,<span class="token-number">24</span>);
+
+    Tplot(<span class="token-number">1</span>,:) = Tframe(<span class="token-number">49</span>:<span class="token-number">72</span>).&#39;;   <span class="token-comment">% Bottom row</span>
+    Tplot(<span class="token-number">2</span>,:) = Tframe(<span class="token-number">25</span>:<span class="token-number">48</span>).&#39;;   <span class="token-comment">% Middle row</span>
+    Tplot(<span class="token-number">3</span>,:) = Tframe(<span class="token-number">1</span>:<span class="token-number">24</span>).&#39;;    <span class="token-comment">% Top row</span>
+
+    cla(ax)
+
+    <span class="token-keyword">if</span> j == <span class="token-number">1</span>
+
+        <span class="token-comment">% Initial uniform temperature</span>
+        imagesc(ax,[<span class="token-number">0</span> <span class="token-number">584.2</span>],[<span class="token-number">0</span> <span class="token-number">25.4</span>],Tplot)
+
+    <span class="token-keyword">else</span>
+
+        levels = linspace(min(Tframe)-1e-<span class="token-number">8</span>, ...
+            max(Tframe)+1e-<span class="token-number">8</span>,<span class="token-number">41</span>);
+
+        contourf(ax,X,Y,Tplot,levels,<span class="token-string">&#39;LineColor&#39;</span>,<span class="token-string">&#39;none&#39;</span>)
+
+    <span class="token-keyword">end</span>
+
+    set(ax,<span class="token-string">&#39;YDir&#39;</span>,<span class="token-string">&#39;normal&#39;</span>)
+
+    title(ax,sprintf([<span class="token-string">&#39;Hot Plate Transient Temperature Distribution&#39;</span> ...
+        <span class="token-string">&#39;     |     Time = %.2f s&#39;</span>],time(j)))
+
+    drawnow
+
+    
+
+<span class="token-keyword">end</span>
+</code></pre></div></details></section><section class="story-block" ><div class="pw-kicker">Part II · Transient</div><h2>How long does warm-up take?</h2><div class=""><div><p>Starting at 25 °C, we used the forward Euler method to update each node every 0.658 seconds. After 24,767 steps (4 hours and 32 minutes), the average fraction of the temperature rise still remaining fell below 5% for the first time.</p></div></div><div class="demo"><video controls preload="metadata" playsinline src="./transient_response.mp4"></video></div><div class="pw-stats"><div><b>0.6583 s</b><span>Time step</span></div><div><b>24,767</b><span>Updates</span></div><div><b>4.53 h</b><span>Time to the 5% threshold</span></div></div><p>This is a practical warm-up criterion. Individual nodes can still be warming at that point.</p></section><section class="story-block" id="plate-conclusion"><div class="pw-kicker">Conclusion</div><h2>What the model tells us</h2><div class=""><div><p>The model predicts an 11.04 °C difference across the plate even after temperatures stabilize. The insulated corner stays hottest, so a sensor near the exposed corner would underestimate the peak temperature.</p><p>The energy check confirms that the numerical model accounts for the generated heat. Testing a real plate would also require checking our assumptions of constant material properties, uniform heat generation and negligible radiation, especially at these high temperatures.</p></div></div></section></div></div>
   <section class="more-work"><div class="section-line"><h2>More projects</h2><a href="./projects.html" data-page="projects" class="text-link all-link" ><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>View all projects</a></div><div class="project-grid "><a href="./thermal-interfaces.html" data-page="thermal-interfaces" class="project-card" data-cat="Heat Transfer" aria-label="BAE Systems Thermal Testing Apparatus"><div class="art  crop-contain"><img loading="eager" src="./capstone.webp" alt="CAD drawing of the thermal testing fixture and mounting plate"></div><div class="card-copy"><p class="category">Heat Transfer</p><h3>BAE Systems Thermal Testing Apparatus</h3></div></a><a href="./integrated-robotics.html" data-page="integrated-robotics" class="project-card" data-cat="Mechatronics/Controls" aria-label="Integrated Robotics Control"><div class="art  crop-robot"><img loading="eager" src="./robot-lab.jpg" alt="Our robot and handheld radio controller on the workbench."></div><div class="card-copy"><p class="category">Mechatronics</p><h3>Integrated Robotics Control</h3></div></a><a href="./vehicle-impact.html" data-page="vehicle-impact" class="project-card" data-cat="Finite Element Analysis (FEA)" aria-label="Vehicle Crash Analysis"><div class="art  crop-stress"><img loading="eager" src="./displacement.png" alt="Displacement across the simulated vehicle shell."></div><div class="card-copy"><p class="category">Finite Element Analysis (FEA)</p><h3>Vehicle Crash Analysis</h3></div></a></div></section></div></main><footer><div class="container"><div class="footer-top"><div class="contact-links"><a class="text-link" href="mailto:tronnach@gmu.edu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>tronnach@gmu.edu</a><a class="text-link" href="https://www.linkedin.com/in/tronnach/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM5 9h3v10H5zm1.5-4.8a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 9h2.9v1.4a3.5 3.5 0 0 1 3-1.65c3.1 0 3.6 2 3.6 4.7V19h-3.1v-4.85c0-1.15-.02-2.65-1.6-2.65-1.65 0-1.75 1.26-1.75 2.55V19H10.1z" fill-rule="evenodd"/></svg>LinkedIn</a><a class="text-link" href="https://scholar.google.com/citations?user=h0VoHsgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M9 12h6m-6 4h6"/></svg>Google Scholar</a></div></div>
  <div class="footer-base"><span>© 2026 Daniel Ronnachatchai</span><div><a href="./index.html" data-page="home" class="" >Home</a><a href="./projects.html" data-page="projects" class="" >Projects</a><a href="./resume.html" data-page="resume" class="" >Resume</a><a href="./about.html" data-page="about" class="" >About Me</a></div></div></div></footer><dialog class="contact-modal" aria-label="Contact Daniel Ronnachatchai"><button class="round close" aria-label="Close contact details"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button><h2>Get in touch</h2>
  <div class="contact-mail"><a class="text-link" href="mailto:tronnach@gmu.edu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>tronnach@gmu.edu</a><button class="copy" data-email aria-label="Copy email address"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span></button></div><a class="text-link" href="https://www.linkedin.com/in/tronnach/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM5 9h3v10H5zm1.5-4.8a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.1 9h2.9v1.4a3.5 3.5 0 0 1 3-1.65c3.1 0 3.6 2 3.6 4.7V19h-3.1v-4.85c0-1.15-.02-2.65-1.6-2.65-1.65 0-1.75 1.26-1.75 2.55V19H10.1z" fill-rule="evenodd"/></svg>LinkedIn</a></dialog>
  <dialog class="viewer" aria-label="Photo viewer"><div class="view-controls"><button class="round close" aria-label="Close viewer"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
  <button class="round back" aria-label="Previous image"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button class="round forward" aria-label="Next image"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></dialog></div>
-<script src="./content.js?v=flat1"></script>
-<script src="./site.js?v=flat1"></script>
+<script src="./content.js?v=47"></script>
+<script src="./site.js?v=47"></script>
 </body>
 </html>
